@@ -16,6 +16,7 @@ const PAGES = ['index.html', 'strategy.html', 'simulator.html', 'land.html', 'fu
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', md: 'text/markdown; charset=utf-8',
+  svg: 'image/svg+xml; charset=utf-8',
 };
 
 async function load(name, env) {
@@ -105,12 +106,13 @@ export default {
     const admin = await handleAdmin(request, env, url, load);
     if (admin) return admin;
 
-    // OGP画像（バイナリは base64 埋め込みから復元して返す）
-    if (path === '/ogp.png' && typeof B64_ASSETS !== 'undefined' && B64_ASSETS && B64_ASSETS['ogp.png']) {
-      const bin = atob(B64_ASSETS['ogp.png']);
+    // バイナリ画像（OGP・favicon類は base64 埋め込みから復元して返す）
+    const b64name = path.slice(1);
+    if (typeof B64_ASSETS !== 'undefined' && B64_ASSETS && B64_ASSETS[b64name]) {
+      const bin = atob(B64_ASSETS[b64name]);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return send(bytes, 'image/png');
+      return send(bytes, b64name.endsWith('.ico') ? 'image/x-icon' : 'image/png');
     }
 
     // 全ページまとめ（AIエージェント向け）

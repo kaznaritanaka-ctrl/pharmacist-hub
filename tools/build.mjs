@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = [
-  ...readdirSync(root).filter((f) => /\.(html|css|js|txt|xml)$/.test(f)),
+  ...readdirSync(root).filter((f) => /\.(html|css|js|txt|xml|svg)$/.test(f)),
   ...readdirSync(join(root, 'admin')).filter((f) => /\.(html|css|js)$/.test(f)).map((f) => `admin/${f}`), // 管理画面
 ];
 const assets = Object.fromEntries(files.map((f) => [f, readFileSync(join(root, f), 'utf8')]));
-// バイナリ（OGP画像）は base64 で埋め込む
+// バイナリ（OGP画像・favicon）は base64 で埋め込む
 const b64assets = {};
-for (const f of ['ogp.png']) {
+for (const f of ['ogp.png', 'favicon.ico', 'favicon-192.png', 'favicon-48.png', 'apple-touch-icon.png']) {
   try { b64assets[f] = readFileSync(join(root, f)).toString('base64'); } catch { /* 画像が無ければ無し */ }
 }
 // worker/admin.js を index.js に取り込んで1ファイルにする（Cloudflare には1ファイルでアップロードする）
