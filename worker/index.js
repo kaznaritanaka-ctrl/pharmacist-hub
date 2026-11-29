@@ -98,6 +98,9 @@ export default {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Cache-Control': 'public, max-age=300',
+      'Strict-Transport-Security': 'max-age=31536000',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
     };
     if (env && env.SOURCE_BASE) base['X-Robots-Tag'] = 'noindex'; // プレビューは検索に載せない
     const send = (body, type, extra = {}) => new Response(body, { headers: { ...base, 'Content-Type': type, ...extra } });
