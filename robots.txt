@@ -1,6 +1,8 @@
 # FIRE薬剤師ラボ — 検索エンジンと AI エージェントの巡回を歓迎します。
 # AIエージェント向けの索引: https://pharma.ai-investment-research.net/llms.txt
+# 利用の意思表示（Content Signals）: 検索・AIの回答・AIの学習のいずれにも使ってよい。
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /admin
 
