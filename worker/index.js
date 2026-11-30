@@ -40,12 +40,12 @@ export function htmlToMarkdown(html, path) {
   s = s.replace(/<(script|style|svg|button)[\s\S]*?<\/\1>/g, '')
     .replace(/<aside class="rail"[\s\S]*?<\/aside>/g, '')
     .replace(/<details class="toc-inline">[\s\S]*?<\/details>/g, '')
-    .replace(/<aside class="ad[^"]*is-pending[^"]*"[\s\S]*?<\/aside>/g, '')
+    .replace(/<aside class="pick[^"]*is-pending[^"]*"[\s\S]*?<\/aside>/g, '')
     .replace(/<span class="(?:go|n|dots)"[^>]*>[\s\S]*?<\/span>/g, '')
     .replace(/<p class="fallback">[\s\S]*?<\/p>/g, '')
     .replace(/<span class="arr"[^>]*>[\s\S]*?<\/span>/g, '')
     .replace(/<nav class="breadcrumb[\s\S]*?<\/nav>/g, '')
-    .replace(/<span class="ad-label">[\s\S]*?<\/span>(?=\s*<span class="ad-title">|\s*<div class="ad-creative">)/g, '')
+    .replace(/<span class="pick-tag">[\s\S]*?<\/span>(?=\s*<span class="pick-name">|\s*<div class="pick-media">)/g, '')
     .replace(/<div class="tool-frame-bar"[\s\S]*?<\/div>/g, '')
     .replace(/<li><b>([^<]*)<\/b>/g, '<li><b>$1</b>：')
     .replace(/<p class="sec-label[\s\S]*?<\/p>/g, '')
@@ -61,7 +61,7 @@ export function htmlToMarkdown(html, path) {
     .replace(/<small[^>]*>([\s\S]*?)<\/small>/g, '（$1）')
     .replace(/<p class="footer-word"[\s\S]*?<\/p>/g, '');
   // 提携済みの広告は PR と明示して残す
-  s = s.replace(/<aside class="ad[^"]*"[^>]*>/g, '\n\n> **PR（広告）** ').replace(/<\/aside>/g, '\n\n');
+  s = s.replace(/<aside class="pick[^"]*"[^>]*>/g, '\n\n> **PR（広告）** ').replace(/<\/aside>/g, '\n\n');
   s = s.replace(/<img[^>]*\balt="([^"]*)"[^>]*>/g, '$1');
   s = s.replace(/<iframe[^>]*src="([^"]*)"[^>]*title="([^"]*)"[^>]*><\/iframe>/g, '\n\n[ツール: $2]($1)\n\n');
   s = s.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (m, a, text) => {

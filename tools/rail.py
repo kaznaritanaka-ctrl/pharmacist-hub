@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PC右の広告列（data-ad-slot="rail"）の中身を、ページごとに組み立てて全ページに書き込む。
+"""PC右の広告列（data-spot="rail"）の中身を、ページごとに組み立てて全ページに書き込む。
 使い方: python3 -I tools/rail.py   （リポジトリの一番上で実行）
 広告を差し替えるときは、下の ADS にASPのコードを改変せずに貼り、PAGES でページごとの並びを決める。
 コードが空（""）の広告は、点線の空き枠（.is-pending）として表示され、Markdown 版からは省かれる。"""
@@ -38,28 +38,28 @@ PAGES = {
 def card(key):
     ad = ADS[key]
     pending = not ad["code"]
-    cls = "ad ad-card is-pending" if pending else "ad ad-card"
-    out = [f'      <aside class="{cls}" data-ad-slot="rail" data-ad="{key}" aria-label="広告">',
-           '        <span class="ad-label"><b>PR</b>広告</span>',
-           f'        <span class="ad-title">{ad["title"]}</span>']
+    cls = "pick pick-card is-pending" if pending else "pick pick-card"
+    out = [f'      <aside class="{cls}" data-spot="rail" data-pick="{key}" aria-label="広告">',
+           '        <span class="pick-tag"><b>PR</b>広告</span>',
+           f'        <span class="pick-name">{ad["title"]}</span>']
     if ad["text"]:
         out.append(f'        <p>{ad["text"]}</p>')
     if pending:
-        out.append('        <div class="ad-creative ad-slot-empty">バナー準備中（300×250）</div>')
+        out.append('        <div class="pick-media pick-empty">バナー準備中（300×250）</div>')
     else:
-        out.append(f'        <div class="ad-creative">{ad["code"]}</div>')
+        out.append(f'        <div class="pick-media">{ad["code"]}</div>')
     out.append('      </aside>')
     return "\n".join(out)
 
 
 def rail(keys):
-    return ('  <div class="adrail">\n    <div class="adrail-inner">\n'
+    return ('  <div class="aside-col">\n    <div class="aside-col-inner">\n'
             + "\n".join(card(k) for k in keys)
-            + '\n      <p class="ad-why">このサイトでは、私自身が利用したサービスだけを紹介します（<a href="/about.html">COI開示</a>）。</p>\n'
+            + '\n      <p class="pick-note">このサイトでは、私自身が利用したサービスだけを紹介します（<a href="/about.html">COI開示</a>）。</p>\n'
             + '    </div>\n  </div>\n')
 
 
-RAIL_RE = re.compile(r'  <div class="adrail">\n    <div class="adrail-inner">\n[\s\S]*?\n    </div>\n  </div>\n')
+RAIL_RE = re.compile(r'  <div class="aside-col">\n    <div class="aside-col-inner">\n[\s\S]*?\n    </div>\n  </div>\n')
 
 for name, keys in PAGES.items():
     p = ROOT / name

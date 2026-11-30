@@ -38,13 +38,13 @@
   }
 
   // 画面下の広告帯: 閉じるとそのタブを閉じるまで出さない
-  var bar = document.querySelector('.anchor-ad');
+  var bar = document.querySelector('.bottom-strip');
   if (bar) {
     var KEY = 'ph-anchor-closed';
     var closed = false;
     try { closed = sessionStorage.getItem(KEY) === '1'; } catch (err) {}
     if (closed) { bar.hidden = true; document.body.classList.remove('has-anchor'); }
-    var btn = bar.querySelector('.ad-close');
+    var btn = bar.querySelector('.strip-close');
     if (btn) btn.addEventListener('click', function () {
       bar.hidden = true; document.body.classList.remove('has-anchor');
       try { sessionStorage.setItem(KEY, '1'); } catch (err) {}

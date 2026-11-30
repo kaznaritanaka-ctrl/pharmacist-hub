@@ -107,7 +107,7 @@
 
   // ---------- 画面 ----------
   var $ = function (s) { return document.querySelector(s); };
-  var LOCKED = '.sidebar, .topbar, .site-footer, .anchor-ad, .adrail';
+  var LOCKED = '.sidebar, .topbar, .site-footer, .bottom-strip, .aside-col';
   var state = { config: null, file: '', sha: null, src: '', segs: [], edits: {}, meta: { title: null, desc: null }, labels: {}, spans: {} };
 
   function toast(html, isErr, ms) {
@@ -180,7 +180,7 @@
   function whereLabel(el) {
     if (el.closest('h1')) return '大見出し';
     if (el.closest('h2, h3, summary')) return '見出し';
-    if (el.closest('.ad')) return '広告の説明';
+    if (el.closest('.pick')) return '広告の説明';
     if (el.closest('li, dd, dt')) return 'リスト';
     if (el.closest('.hero, .page-hero')) return '冒頭';
     return '本文';
