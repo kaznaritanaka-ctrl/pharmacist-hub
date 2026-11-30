@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ADS = {
     "oshigoto": {
         "title": "薬剤師の転職サービス「お仕事ラボ」",
-        "text": "今の職場に不満がなくても、市場での自分の値段を知っておく。求人を見ることが、その入口になります。私が実際に使ったサービスです。",
+        "text": "今の職場に不満がなくても、市場での自分の値段を知っておく。求人を見ることが、その入口になります。",
         # アクセストレード発行のコード（300×250）。改変しない。
         "code": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oog900p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oog900p3vp" alt="お仕事ラボ" border="0" width="300" height="250"></a>',
     },
@@ -55,7 +55,7 @@ def card(key):
 def rail(keys):
     return ('  <div class="aside-col">\n    <div class="aside-col-inner">\n'
             + "\n".join(card(k) for k in keys)
-            + '\n      <p class="pick-note">このサイトでは、私自身が利用したサービスだけを紹介します（<a href="/about.html">COI開示</a>）。</p>\n'
+            + '\n      <p class="pick-note">広告の扱いは「<a href="/about.html#coi">運営者について（COI開示）</a>」に書いています。</p>\n'
             + '    </div>\n  </div>\n')
 
 
