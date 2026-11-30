@@ -391,6 +391,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .anchor-ad { display: none; }
 @media (max-width: 1263px) {
   body.has-anchor { --anchor-h: 50px; padding-bottom: calc(var(--anchor-h) + env(safe-area-inset-bottom)); }
+  body.has-anchor .sidebar { height: calc(100vh - var(--anchor-h)); }
   .anchor-ad {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center; gap: 8px;
