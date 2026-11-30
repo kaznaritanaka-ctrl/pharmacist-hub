@@ -386,8 +386,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .ad-creative a { display: inline-block; max-width: 100%; }
 .ad-creative img { max-width: 100%; height: auto; display: block; }
 .ad-card { margin: 0; border-color: var(--line); border-radius: var(--r-lg); padding: 16px; }
-/* 右の列の幅（352px）から余白を引くと中は300px。300×250のバナーが縮まずに入る */
-.ad-card { padding: 16px 14px; }
+/* 右の列の幅（352px）から余白12px×2・枠線1px×2・内側13px×2を引くと中は300px。300×250のバナーが縮まずに入る */
+.ad-card { padding: 16px 13px; }
 .ad-card .ad-creative { text-align: center; }
 
 /* 画面下の細い広告帯（スマホと、右の列が出ない幅の PC） */
