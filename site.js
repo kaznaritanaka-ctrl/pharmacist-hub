@@ -3,6 +3,9 @@
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');
+  // 確認用: ?theme=dark / ?theme=light で配色を固定（保存はしない）
+  var themeQ = /[?&]theme=(dark|light)\b/.exec(location.search);
+  if (themeQ) doc.setAttribute('data-theme', themeQ[1]);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 出現アニメーション
@@ -34,7 +37,7 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
-  // スマホ下部の広告バー: 閉じるとそのタブを閉じるまで出さない
+  // 画面下の広告帯: 閉じるとそのタブを閉じるまで出さない
   var bar = document.querySelector('.anchor-ad');
   if (bar) {
     var KEY = 'ph-anchor-closed';
@@ -48,8 +51,33 @@
     });
   }
 
-  // 現在のタブを横スクロールの見える位置へ
-  var tabs = document.querySelector('.tabs');
-  var cur = tabs && tabs.querySelector('a[aria-current="page"]');
-  if (cur) { tabs.scrollLeft = Math.max(0, cur.offsetLeft - (tabs.clientWidth - cur.clientWidth) / 2); }
+  // スマホ上部の「記事」「ツール」: 1つ開くと他は閉じる。外側のタップや Esc でも閉じる
+  var menus = document.querySelectorAll('.topnav-menu');
+  function closeMenus(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeMenus(m); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.topnav-menu')) closeMenus(null);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(null); });
+  // メニューの中のページ内リンク（#work など）を押したら閉じる
+  document.querySelectorAll('.topnav-panel a').forEach(function (a) { a.addEventListener('click', function () { closeMenus(null); }); });
+
+  // スマホ上部のメニュー: 下へ読み進めると隠し、上へ戻すと出す（本文を広く見せるため）
+  var topbar = document.querySelector('.topbar');
+  if (topbar && !reduce) {
+    var lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = window.scrollY;
+        var anyOpen = Array.prototype.some.call(menus, function (m) { return m.open; });
+        if (anyOpen || y < 80 || y < lastY - 4) topbar.classList.remove('is-hidden');
+        else if (y > lastY + 4) topbar.classList.add('is-hidden');
+        lastY = y; ticking = false;
+      });
+    }, { passive: true });
+  }
 })();

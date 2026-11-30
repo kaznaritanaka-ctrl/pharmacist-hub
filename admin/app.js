@@ -107,7 +107,7 @@
 
   // ---------- 画面 ----------
   var $ = function (s) { return document.querySelector(s); };
-  var LOCKED = '.sidebar, .topbar, .site-footer, .anchor-ad';
+  var LOCKED = '.sidebar, .topbar, .site-footer, .anchor-ad, .adrail';
   var state = { config: null, file: '', sha: null, src: '', segs: [], edits: {}, meta: { title: null, desc: null }, labels: {}, spans: {} };
 
   function toast(html, isErr, ms) {
