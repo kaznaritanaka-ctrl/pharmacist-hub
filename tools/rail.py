@@ -23,7 +23,7 @@ ADS = {
 }
 
 # ページごとの並び（上から）。ここにないページ（simulator.html）には右の列を出さない。
-DEFAULT = ["oshigoto", "townlife"]
+DEFAULT = ["oshigoto"]  # 次の案件が決まるまで、全ページお仕事ラボ
 PAGES = {
     "index.html": DEFAULT,
     "strategy.html": DEFAULT,
@@ -31,7 +31,7 @@ PAGES = {
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
     "contact.html": DEFAULT,
-    "land.html": ["townlife"],  # 不動産投資の入口のページはタウンライフ中心
+    "land.html": DEFAULT,  # 不動産投資向けの案件が決まったら、ここだけ差し替える
 }
 
 
