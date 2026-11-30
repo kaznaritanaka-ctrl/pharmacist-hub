@@ -182,7 +182,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .cats .cat[aria-current="page"], .cats .is-here > .cat { font-weight: 700; }
 .cats .subs { list-style: none; margin: 0 0 6px; padding: 0 0 0 16px; }
 .cats .subs li { margin: 0; }
-.cats .subs a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: var(--text-soft); }
+.cats .subs a { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: var(--text-soft); }
 .cats .subs a[aria-current="page"] { color: var(--text); font-weight: 700; }
 .cats .subs a::before { content: ""; width: 10px; height: 1px; background: var(--line-strong); flex: none; }
 .tag { font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-faint); line-height: 1.6; }
@@ -215,7 +215,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 @media (min-width: 1024px) { .topbar { display: none; } }
 .topnav { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .topnav-item {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 999px;
   font-size: 15px; font-weight: 500; color: var(--text-soft); text-decoration: none; cursor: pointer; white-space: nowrap;
   list-style: none; user-select: none;
 }
@@ -279,7 +279,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .hero-sub { font-size: var(--fs-md); font-weight: 700; margin: 0 0 12px; }
 .hero-lead { color: var(--text-soft); margin-bottom: 24px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-visual { max-width: 360px; width: 100%; justify-self: center; }
+.hero-visual { max-width: 320px; width: 100%; justify-self: center; }
 .hero-visual svg { width: 100%; overflow: visible; }
 .assembly .tile rect { fill: var(--bg-soft); stroke: var(--line-strong); }
 .assembly .tile text { fill: var(--text); font-family: var(--f-sans); font-weight: 700; }
@@ -504,4 +504,12 @@ dl.info dd { margin: 0; padding: 2px 0 14px; border-bottom: 1px solid var(--line
 @media print {
   .sidebar, .topbar, .rail, .ad, .adrail, .anchor-ad, .site-footer, .toc-inline { display: none !important; }
   .shell { display: block; }
+}
+
+/* 幅の狭いスマホ（〜370px）では、上部の余白を詰めて1行に収める */
+@media (max-width: 370px) {
+  .topbar { padding: 0 2px 0 4px; }
+  .topnav-item { padding: 0 8px; font-size: 14px; }
+  .topnav-menu > .topnav-item::after { margin-left: 5px; }
+  .topbar .icon-links a { width: 36px; height: 36px; }
 }
