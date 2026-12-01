@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ADS = {
     "pharmastaff": {
         "title": "薬剤師の転職サービス「ファルマスタッフ」",
-        "text": "私が自分の転職のときに使ったサービスです。",
+        "text": "薬剤師専門の転職・派遣のサービスです。",
         # A8.net 発行のコード（350×240）。改変しない。最後の1×1画像は表示回数の計測用。
         "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+686ZL" rel="nofollow"><img border="0" width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001046000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+686ZL" alt="">',
         # 同じく 350×160（今は使っていない。小さくしたいときは code と入れ替える）
