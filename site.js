@@ -40,6 +40,15 @@
   // 画面下の広告帯: 閉じるとそのタブを閉じるまで出さない
   var bar = document.querySelector('.bottom-strip');
   if (bar) {
+    // 候補（template）から1つを選んで表示する。選ばれなかった方は読み込まない
+    var alts = bar.querySelectorAll('template[data-pick]');
+    var media = bar.querySelector('.pick-media');
+    if (alts.length && media) {
+      var pick = alts[Math.floor(Math.random() * alts.length)];
+      media.innerHTML = '';
+      media.appendChild(pick.content.cloneNode(true));
+      bar.setAttribute('data-pick', pick.getAttribute('data-pick'));
+    }
     var KEY = 'ph-anchor-closed';
     var closed = false;
     try { closed = sessionStorage.getItem(KEY) === '1'; } catch (err) {}

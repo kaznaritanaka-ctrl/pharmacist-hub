@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PC右の広告列（data-spot="rail"）の中身を、ページごとに組み立てて全ページに書き込む。
+"""PC右の広告列（data-spot="rail"）の中身をページごとに組み立て、画面下の広告帯（data-spot="anchor"）と一緒に全ページに書き込む。
 使い方: python3 -I tools/rail.py   （リポジトリの一番上で実行）
 広告を差し替えるときは、下の ADS にASPのコードを改変せずに貼り、PAGES でページごとの並びを決める。
 コードが空（""）の広告は、点線の空き枠（.is-pending）として表示され、Markdown 版からは省かれる。"""
@@ -8,11 +8,23 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 ADS = {
+    "pharmastaff": {
+        "title": "薬剤師の転職サービス「ファルマスタッフ」",
+        "text": "私が自分の転職のときに使ったサービスです。",
+        # A8.net 発行のコード（350×240）。改変しない。最後の1×1画像は表示回数の計測用。
+        "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+686ZL" rel="nofollow"><img border="0" width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001046000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+686ZL" alt="">',
+        # 同じく 350×160（今は使っていない。小さくしたいときは code と入れ替える）
+        "code_small": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+67Z9T" rel="nofollow"><img border="0" width="350" height="160" alt="" src="https://www25.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001045000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+67Z9T" alt="">',
+        # 画面下の帯用（320×50）
+        "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+67C4H" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www24.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001042000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+67C4H" alt="">',
+    },
     "oshigoto": {
         "title": "薬剤師の転職サービス「お仕事ラボ」",
         "text": "今の職場に不満がなくても、市場での自分の値段を知っておく。求人を見ることが、その入口になります。",
         # アクセストレード発行のコード（300×250）。改変しない。
         "code": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oog900p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oog900p3vp" alt="お仕事ラボ" border="0" width="300" height="250"></a>',
+        # 画面下の帯用（320×50）
+        "strip": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oogb00p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oogb00p3vp" alt="お仕事ラボ" border="0" width="320" height="50"></a>',
     },
     "townlife": {
         "title": "タウンライフ",
@@ -23,7 +35,7 @@ ADS = {
 }
 
 # ページごとの並び（上から）。ここにないページ（simulator.html）には右の列を出さない。
-DEFAULT = ["oshigoto"]  # 次の案件が決まるまで、全ページお仕事ラボ
+DEFAULT = ["pharmastaff", "oshigoto"]
 PAGES = {
     "index.html": DEFAULT,
     "strategy.html": DEFAULT,
@@ -33,6 +45,9 @@ PAGES = {
     "contact.html": DEFAULT,
     "land.html": DEFAULT,  # 不動産投資向けの案件が決まったら、ここだけ差し替える
 }
+
+# 画面下の帯（スマホと、右の列が出ない幅のPC）。ここに並べた広告から、表示のたびに1つを選んで出す。
+STRIP = ["pharmastaff", "oshigoto"]
 
 
 def card(key):
@@ -60,6 +75,26 @@ def rail(keys):
 
 
 RAIL_RE = re.compile(r'  <div class="aside-col">\n    <div class="aside-col-inner">\n[\s\S]*?\n    </div>\n  </div>\n')
+
+def strip(keys):
+    # 候補は <template> に入れておき、site.js が1つ選んで表示する（選ばれなかった方は読み込まれない）。
+    # JavaScript が動かないときは、先頭の広告を <noscript> で出す。
+    out = ['<aside class="bottom-strip pick-strip" data-spot="anchor" aria-label="広告">',
+           '  <span class="pick-tag"><b>PR</b></span>',
+           f'  <div class="pick-media"><noscript>{ADS[keys[0]]["strip"]}</noscript></div>']
+    out += [f'  <template data-pick="{k}">{ADS[k]["strip"]}</template>' for k in keys]
+    out += ['  <button class="strip-close" type="button" aria-label="広告を閉じる">×</button>', '</aside>\n']
+    return "\n".join(out)
+
+
+STRIP_RE = re.compile(r'<aside class="bottom-strip pick-strip"[\s\S]*?</aside>\n')
+
+for p in sorted(ROOT.glob("*.html")):
+    s = p.read_text(encoding="utf-8")
+    new, n = STRIP_RE.subn(lambda m: strip(STRIP), s)
+    if n:
+        p.write_text(new, encoding="utf-8")
+        print(p.name, "帯 →", " / ".join(STRIP))
 
 for name, keys in PAGES.items():
     p = ROOT / name

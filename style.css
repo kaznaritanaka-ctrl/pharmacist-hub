@@ -52,7 +52,7 @@
 
   --side-w: 260px;
   --main-w: 640px;
-  --rail-w: 352px;
+  --rail-w: 400px;   /* 350px幅のバナーを縮めずに出せる幅 */
   --gutter: 20px;
   --sec-y: 48px;
   --r-sm: 6px;
@@ -246,7 +246,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 /* ---------- 右の広告列（PC 1264px〜） ---------- */
 .aside-col { display: none; }
 @media (min-width: 1264px) {
-  .aside-col { display: block; padding: 16px 12px 24px; }
+  .aside-col { display: block; padding: 16px 8px 24px; }
   .aside-col-inner { position: sticky; top: 16px; display: grid; gap: 12px; }
   .aside-col-inner > .pick-note { margin: 0; padding: 0 4px; }
 }
@@ -388,8 +388,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .pick-media { line-height: 0; }
 .pick-media a { display: inline-block; max-width: 100%; }
 .pick-media img { max-width: 100%; height: auto; display: block; }
+.pick-media img[width="1"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }  /* 表示回数の計測用の1×1画像 */
 .pick-card { margin: 0; border-color: var(--line); border-radius: var(--r-lg); padding: 16px; }
-/* 右の列の幅（352px）から余白12px×2・枠線1px×2・内側13px×2を引くと中は300px。300×250のバナーが縮まずに入る */
+/* 右の列の幅（400px）から余白8px×2・枠線1px×2・内側13px×2を引くと中は356px。350px幅のバナーが縮まずに入る */
 .pick-card { padding: 16px 13px; }
 .pick-card .pick-media { text-align: center; }
 .pick-empty { display: grid; place-items: center; width: 300px; max-width: 100%; height: 250px; margin: 0 auto; border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--text-faint); font-size: 13px; line-height: 1.6; }
