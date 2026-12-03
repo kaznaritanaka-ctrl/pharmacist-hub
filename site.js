@@ -89,4 +89,34 @@
       });
     }, { passive: true });
   }
+
+  // シミュレータ（PC）: 埋め込み先は内側の幅が1024px以上のときに条件と結果を横に並べる。
+  // 枠がそれより狭いPCでは、1024px幅で描いて枠の幅に縮小し、横並びのまま見せる。
+  var fitFrame = document.querySelector('.tool-frame[data-fit-min]');
+  var fitBox = fitFrame && fitFrame.querySelector('.tool-fit');
+  var fitIframe = fitBox && fitBox.querySelector('iframe');
+  if (fitIframe) {
+    var fitMin = parseInt(fitFrame.getAttribute('data-fit-min'), 10) || 1024;
+    var fitPc = window.matchMedia('(min-width: 1024px)');
+    var fitLast = -1;
+    var fitLayout = function () {
+      var w = fitPc.matches ? fitBox.clientWidth : 0;
+      if (w === fitLast) return;
+      fitLast = w;
+      fitIframe.style.width = ''; fitIframe.style.height = ''; fitIframe.style.transform = ''; fitBox.style.height = '';
+      if (!w || w >= fitMin) return;
+      var h = fitIframe.offsetHeight, s = w / fitMin;
+      fitIframe.style.width = fitMin + 'px';
+      fitIframe.style.height = Math.round(h / s) + 'px';
+      fitIframe.style.transform = 'scale(' + s + ')';
+      fitBox.style.height = h + 'px';
+    };
+    var fitQueued = false;
+    window.addEventListener('resize', function () {
+      if (fitQueued) return;
+      fitQueued = true;
+      window.requestAnimationFrame(function () { fitQueued = false; fitLast = -1; fitLayout(); });
+    });
+    fitLayout();
+  }
 })();

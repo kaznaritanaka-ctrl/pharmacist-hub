@@ -485,6 +485,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
   .sim-notes > .prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   .sim-notes .feature-grid { grid-template-columns: 1fr; }
 }
+/* 枠が狭いPCでは、シミュレータを1024px幅で描いて縮小する（site.js）。条件と結果の横並びを保つため */
+.tool-fit { overflow: hidden; }
+.tool-fit iframe { transform-origin: 0 0; }
 .tool-frame noscript, .tool-frame .fallback { display: block; padding: 12px 16px; font-size: var(--fs-sm); color: var(--text-soft); border-top: 1px solid var(--line); background: var(--bg); margin: 0; }
 
 /* 機能リスト */
