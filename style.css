@@ -157,6 +157,17 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
   .shell { grid-template-columns: var(--side-w) minmax(0, var(--main-w)) var(--rail-w); }
   .shell.no-rail { grid-template-columns: var(--side-w) minmax(0, 1000px); }
 }
+/* 横に広いページ（広告のないシミュレータ）: 本文が画面の右端まで広がる。
+   左メニューは他のページと同じ位置に置く（1264px〜は3列の枠の左端にそろえる）ので、ページを移っても動かない。
+   シミュレータ本体は中の幅が1024px以上になると「条件」と「結果」を左右に並べる。画面の幅が1366px前後からそうなる。 */
+@media (min-width: 1024px) {
+  .shell.wide { grid-template-columns: var(--side-w) minmax(0, 1fr); justify-content: stretch; }
+  .shell.wide .main { border-right: 0; }
+  .shell.wide .container { padding: 0 16px; }
+}
+@media (min-width: 1264px) {
+  .shell.wide { padding-left: max(0px, calc((100% - (var(--side-w) + var(--main-w) + var(--rail-w))) / 2)); }
+}
 
 /* ---------- 左メニュー（PC） ---------- */
 .sidebar { display: none; }
@@ -458,6 +469,22 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .tool-frame-bar a { color: var(--text); text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; min-height: 36px; gap: 6px; }
 .tool-frame iframe { display: block; width: 100%; height: min(86vh, 920px); border: 0; background: #fff; }
 @media (max-width: 1023px) { .tool-frame iframe { height: calc(100svh - var(--top-h) - var(--anchor-h) - 60px); min-height: 560px; } }
+/* シミュレータのページ（PC）: 見出しを1行に詰め、ツールを画面の高さいっぱいに出す。説明は2列 */
+@media (min-width: 1024px) {
+  .sim-hero { padding: 14px 0 12px; }
+  .sim-hero .container { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; }
+  .sim-hero .breadcrumb, .sim-hero .eyebrow { display: none; }
+  .sim-hero h1 { font-size: 24px; white-space: nowrap; }
+  .sim-hero .lead { margin: 0; font-size: 13px; line-height: 1.7; }
+  .shell.wide .article-layout { padding-top: 14px; }
+  .shell.wide .tool-frame { margin-bottom: 40px; }
+  .shell.wide .tool-frame iframe { height: calc(100vh - 128px); min-height: 640px; max-height: none; }
+}
+@media (min-width: 1280px) {
+  .sim-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .sim-notes > .prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .sim-notes .feature-grid { grid-template-columns: 1fr; }
+}
 .tool-frame noscript, .tool-frame .fallback { display: block; padding: 12px 16px; font-size: var(--fs-sm); color: var(--text-soft); border-top: 1px solid var(--line); background: var(--bg); margin: 0; }
 
 /* 機能リスト */
