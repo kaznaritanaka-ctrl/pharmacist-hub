@@ -404,6 +404,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 /* 右の列の幅（400px）から余白8px×2・枠線1px×2・内側13px×2を引くと中は356px。350px幅のバナーが縮まずに入る */
 .pick-card { padding: 16px 13px; }
 .pick-card .pick-media { text-align: center; }
+.pick-media .pick-unit + .pick-unit { margin-top: 12px; }  /* 1つの枠にバナーを縦に2つ並べるとき */
 .pick-empty { display: grid; place-items: center; width: 300px; max-width: 100%; height: 250px; margin: 0 auto; border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--text-faint); font-size: 13px; line-height: 1.6; }
 
 /* 画面下の細い広告帯（スマホと、右の列が出ない幅の PC） */

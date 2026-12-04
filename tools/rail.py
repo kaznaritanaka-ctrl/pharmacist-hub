@@ -26,6 +26,15 @@ ADS = {
         # 画面下の帯用（320×50）
         "strip": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oogb00p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oogb00p3vp" alt="お仕事ラボ" border="0" width="320" height="50"></a>',
     },
+    "matsui": {
+        "title": "ネット証券「松井証券」",
+        "text": "株式や投資信託の取引ができるネット証券です。",
+        # A8.net 発行のコード（336×280 と 300×250 を縦に2つ）。改変しない。各コードの最後の1×1画像は表示回数の計測用。
+        "code": '<div class="pick-unit"><a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+6PJZL" rel="nofollow"><img border="0" width="336" height="280" alt="" src="https://www21.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001127000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+6PJZL" alt=""></div>'
+                '<div class="pick-unit"><a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+67C4H" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001042000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+67C4H" alt=""></div>',
+        # 画面下の帯用（320×50）
+        "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+6MJYP" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www28.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001113000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+6MJYP" alt="">',
+    },
     "townlife": {
         "title": "タウンライフ",
         "text": "",
@@ -38,7 +47,7 @@ ADS = {
 DEFAULT = ["pharmastaff", "oshigoto"]
 PAGES = {
     "index.html": DEFAULT,
-    "strategy.html": DEFAULT,
+    "strategy.html": ["matsui"],  # メニューの「株式投資」が開くページ
     "future.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
@@ -48,6 +57,10 @@ PAGES = {
 
 # 画面下の帯（スマホと、右の列が出ない幅のPC）。ここに並べた広告から、表示のたびに1つを選んで出す。
 STRIP = ["pharmastaff", "oshigoto"]
+# ページごとに帯を変えるとき（ここにないページは STRIP）
+STRIP_PAGES = {
+    "strategy.html": ["matsui"],
+}
 
 
 def card(key):
@@ -91,10 +104,11 @@ STRIP_RE = re.compile(r'<aside class="bottom-strip pick-strip"[\s\S]*?</aside>\n
 
 for p in sorted(ROOT.glob("*.html")):
     s = p.read_text(encoding="utf-8")
-    new, n = STRIP_RE.subn(lambda m: strip(STRIP), s)
+    keys = STRIP_PAGES.get(p.name, STRIP)
+    new, n = STRIP_RE.subn(lambda m: strip(keys), s)
     if n:
         p.write_text(new, encoding="utf-8")
-        print(p.name, "帯 →", " / ".join(STRIP))
+        print(p.name, "帯 →", " / ".join(keys))
 
 for name, keys in PAGES.items():
     p = ROOT / name
