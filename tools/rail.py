@@ -79,13 +79,15 @@ def card(key):
 
 
 def rail(keys):
-    return ('  <div class="aside-col">\n    <div class="aside-col-inner">\n'
+    # 3つ以上だと画面の高さを超えるので、追従させずに本文と一緒に流す（tall）
+    cls = "aside-col-inner tall" if len(keys) > 2 else "aside-col-inner"
+    return ('  <div class="aside-col">\n    <div class="' + cls + '">\n'
             + "\n".join(card(k) for k in keys)
             + '\n      <p class="pick-note">広告の扱いは「<a href="/about.html#coi">運営者について（COI開示）</a>」に書いています。</p>\n'
             + '    </div>\n  </div>\n')
 
 
-RAIL_RE = re.compile(r'  <div class="aside-col">\n    <div class="aside-col-inner">\n[\s\S]*?\n    </div>\n  </div>\n')
+RAIL_RE = re.compile(r'  <div class="aside-col">\n    <div class="aside-col-inner[^"]*">\n[\s\S]*?\n    </div>\n  </div>\n')
 
 def strip(keys):
     # 候補は <template> に入れておき、site.js が1つ選んで表示する（選ばれなかった方は読み込まれない）。

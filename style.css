@@ -263,6 +263,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 }
 /* 広告が2つ並ぶと縦に長いので、画面の低いPCでは固定せずに本文と一緒に流す */
 @media (min-width: 1264px) and (max-height: 860px) { .aside-col-inner { position: static; } }
+.aside-col-inner.tall { position: static; }  /* 広告が3つ以上で画面より長い枠は追従させない */
 
 /* ---------- buttons ---------- */
 .btn {
