@@ -49,6 +49,7 @@ PAGES = {
     "index.html": DEFAULT,
     "strategy.html": ["pharmastaff", "oshigoto", "matsui"],  # 転職優先。メニューの「株式投資」もこのページ
     "future.html": DEFAULT,
+    "career.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
     "contact.html": DEFAULT,
