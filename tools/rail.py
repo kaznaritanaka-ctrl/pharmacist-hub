@@ -47,7 +47,7 @@ ADS = {
 DEFAULT = ["pharmastaff", "oshigoto"]
 PAGES = {
     "index.html": DEFAULT,
-    "strategy.html": ["matsui"],  # メニューの「株式投資」が開くページ
+    "strategy.html": ["pharmastaff", "oshigoto", "matsui"],  # 転職優先。メニューの「株式投資」もこのページ
     "future.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
@@ -58,9 +58,7 @@ PAGES = {
 # 画面下の帯（スマホと、右の列が出ない幅のPC）。ここに並べた広告から、表示のたびに1つを選んで出す。
 STRIP = ["pharmastaff", "oshigoto"]
 # ページごとに帯を変えるとき（ここにないページは STRIP）
-STRIP_PAGES = {
-    "strategy.html": ["matsui"],
-}
+STRIP_PAGES = {}
 
 
 def card(key):
