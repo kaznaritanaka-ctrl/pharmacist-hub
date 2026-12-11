@@ -263,7 +263,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 }
 /* 広告が2つ並ぶと縦に長いので、画面の低いPCでは固定せずに本文と一緒に流す */
 @media (min-width: 1264px) and (max-height: 860px) { .aside-col-inner { position: static; } }
-.aside-col-inner.tall { position: static; }  /* 広告が3つ以上で画面より長い枠は追従させない */
+.aside-col-inner.tall { position: static; }  /* 広告が4つ以上で画面より長い枠は追従させない */
+/* 広告が3つの枠: 縦を詰め、バナーを画面の高さに合わせて縮めて、どの高さのPCでも3つとも収めて追従させる */
+@media (min-width: 1264px) {
+  .aside-col-inner.compact { position: sticky; top: 12px; gap: 8px; }
+  .aside-col-inner.compact .pick-card { gap: 6px; padding: 8px 10px; }
+  .aside-col-inner.compact .pick-tag { gap: 6px; min-width: 0; }
+  .aside-col-inner.compact .pick-tag .pick-name { font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--text-soft); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aside-col-inner.compact .pick-media img:not([width="1"]) { max-height: calc((100vh - 190px) / 3); width: auto; margin: 0 auto; }
+  .aside-col-inner.compact > .pick-note { font-size: 11px; }
+}
 
 /* ---------- buttons ---------- */
 .btn {

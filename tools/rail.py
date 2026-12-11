@@ -69,14 +69,19 @@ STRIP = ["pharmastaff", "faget", "oshigoto"]
 STRIP_PAGES = {}
 
 
-def card(key):
+def card(key, compact=False):
     ad = ADS[key]
     pending = not ad["code"]
     cls = "pick pick-card is-pending" if pending else "pick pick-card"
-    out = [f'      <aside class="{cls}" data-spot="rail" data-pick="{key}" aria-label="広告">',
-           '        <span class="pick-tag"><b>PR</b>広告</span>',
-           f'        <span class="pick-name">{ad["title"]}</span>']
-    if ad["text"]:
+    if compact:
+        # 3つ並べて画面に収めるため、PR表記と名前を1行にし、説明文は省く
+        out = [f'      <aside class="{cls}" data-spot="rail" data-pick="{key}" aria-label="広告">',
+               f'        <span class="pick-tag"><b>PR</b><span class="pick-name">{ad["title"]}</span></span>']
+    else:
+        out = [f'      <aside class="{cls}" data-spot="rail" data-pick="{key}" aria-label="広告">',
+               '        <span class="pick-tag"><b>PR</b>広告</span>',
+               f'        <span class="pick-name">{ad["title"]}</span>']
+    if ad["text"] and not compact:
         out.append(f'        <p>{ad["text"]}</p>')
     if pending:
         out.append('        <div class="pick-media pick-empty">バナー準備中（300×250）</div>')
@@ -87,10 +92,12 @@ def card(key):
 
 
 def rail(keys):
-    # 3つ以上だと画面の高さを超えるので、追従させずに本文と一緒に流す（tall）
-    cls = "aside-col-inner tall" if len(keys) > 2 else "aside-col-inner"
+    # 3つまでは縦を詰めて（compact）画面に収め、追従させる。バナーは画面の高さに合わせて縮む（style.css）。
+    # 4つ以上は画面の高さを超えるので、追従させずに本文と一緒に流す（tall）
+    compact = len(keys) == 3
+    cls = "aside-col-inner tall" if len(keys) > 3 else ("aside-col-inner compact" if compact else "aside-col-inner")
     return ('  <div class="aside-col">\n    <div class="' + cls + '">\n'
-            + "\n".join(card(k) for k in keys)
+            + "\n".join(card(k, compact) for k in keys)
             + '\n      <p class="pick-note">広告の扱いは「<a href="/about.html#coi">運営者について（COI開示）</a>」に書いています。</p>\n'
             + '    </div>\n  </div>\n')
 
