@@ -18,6 +18,14 @@ ADS = {
         # 画面下の帯用（320×50）
         "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+67C4H" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www24.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001042000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+67C4H" alt="">',
     },
+    "faget": {
+        "title": "薬剤師の転職サイト「ファゲット」",
+        "text": "薬剤師専門の転職サイトです。",
+        # A8.net 発行のコード（350×240）。改変しない。最後の1×1画像は表示回数の計測用。
+        "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BILSX+4ZSY8Q+2YJA+HYV1D" rel="nofollow"><img border="0" width="350" height="240" alt="" src="https://www22.a8.net/svt/bgt?aid=261208545302&amp;wid=002&amp;eno=01&amp;mid=s00000013807003018000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BILSX+4ZSY8Q+2YJA+HYV1D" alt="">',
+        # 画面下の帯用（320×50）
+        "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BILSX+4ZSY8Q+2YJA+HX5B5" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www25.a8.net/svt/bgt?aid=261208545302&amp;wid=002&amp;eno=01&amp;mid=s00000013807003010000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BILSX+4ZSY8Q+2YJA+HX5B5" alt="">',
+    },
     "oshigoto": {
         "title": "薬剤師の転職サービス「お仕事ラボ」",
         "text": "今の職場に不満がなくても、市場での自分の値段を知っておく。求人を見ることが、その入口になります。",
@@ -44,10 +52,10 @@ ADS = {
 }
 
 # ページごとの並び（上から）。ここにないページ（simulator.html）には右の列を出さない。
-DEFAULT = ["pharmastaff", "oshigoto"]
+DEFAULT = ["pharmastaff", "faget", "oshigoto"]
 PAGES = {
     "index.html": DEFAULT,
-    "strategy.html": ["pharmastaff", "oshigoto", "matsui"],  # 転職優先。メニューの「株式投資」もこのページ
+    "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # 転職優先。メニューの「株式投資」もこのページ
     "future.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
@@ -56,7 +64,7 @@ PAGES = {
 }
 
 # 画面下の帯（スマホと、右の列が出ない幅のPC）。ここに並べた広告から、表示のたびに1つを選んで出す。
-STRIP = ["pharmastaff", "oshigoto"]
+STRIP = ["pharmastaff", "faget", "oshigoto"]
 # ページごとに帯を変えるとき（ここにないページは STRIP）
 STRIP_PAGES = {}
 
