@@ -24,7 +24,14 @@ MENU = [
     {"key": "realestate", "label": "不動産投資", "href": "/strategy.html#realestate", "subs": [
         {"label": "土地の未来図", "href": "/land.html", "file": "land.html"},
     ]},
-    {"key": "stocks", "label": "株式投資", "href": "/strategy.html#stocks", "subs": [
+    # 株式投資の入口は「資産形成と人生設計の階段」（stocks.html）。記事は5つの段階の順に並べ、
+    # 段階ごとの記事（note）は stocks.html の各段階の中に置く。
+    {"key": "stocks", "label": "株式投資", "href": "/stocks.html", "subs": [
+        {"label": "1. 口座を作る前", "href": "/stocks.html#stage1"},
+        {"label": "2. 最初の一歩", "href": "/stocks.html#stage2"},
+        {"label": "3. 慣れてきた頃", "href": "/stocks.html#stage3"},
+        {"label": "4. 資産全体の設計", "href": "/stocks.html#stage4"},
+        {"label": "5. FIRE後の設計", "href": "/stocks.html#stage5"},
         {"label": "投資の記録（note）", "href": "https://note.com/tanaka936", "external": True},
     ]},
     {"key": "sim", "label": "シミュレータ", "href": "/simulator.html", "subs": [
@@ -40,6 +47,7 @@ PAGES = {
     "future.html": {"cat": "work", "name": "薬剤師の将来とAI"},
     "career.html": {"cat": "work", "name": "保険診療の外で働く"},
     "land.html": {"cat": "realestate", "name": "土地の未来図"},
+    "stocks.html": {"cat": "stocks", "name": "株式投資", "self_is_cat": True},
     "simulator.html": {"cat": "sim", "name": "資産寿命シミュレータ"},
     "about.html": {"cat": None, "name": "運営者について"},
     "contact.html": {"cat": None, "name": "お問い合わせ"},

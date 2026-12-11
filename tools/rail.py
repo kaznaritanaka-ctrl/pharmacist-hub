@@ -63,7 +63,8 @@ ADS = {
 DEFAULT = ["pharmastaff", "faget", "oshigoto"]
 PAGES = {
     "index.html": DEFAULT,
-    "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # 転職優先。メニューの「株式投資」もこのページ
+    "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # 転職優先
+    "stocks.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # メニューの「株式投資」の入口。全体戦略と同じ並び
     "future.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
@@ -75,8 +76,9 @@ PAGES = {
 STRIP = ["pharmastaff", "faget", "oshigoto"]
 # ページごとに帯を変えるとき（ここにないページは STRIP）
 STRIP_PAGES = {
-    # 右の列と同じく、全体戦略（メニューの「株式投資」の行き先）だけ松井証券を加えて4つで入れ替える
+    # 右の列と同じく、全体戦略と株式投資の入口（stocks.html）だけ松井証券を加えて4つで入れ替える
     "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],
+    "stocks.html": ["pharmastaff", "faget", "oshigoto", "matsui"],
 }
 
 

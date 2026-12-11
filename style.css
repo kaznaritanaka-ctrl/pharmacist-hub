@@ -494,6 +494,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 
 .note-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 22px; margin: 28px 0; font-size: var(--fs-sm); color: var(--text-soft); line-height: 1.9; }
 .note-box p:last-child { margin-bottom: 0; }
+/* 段階ごとの記事（株式投資の入口 stocks.html） */
+.reads { margin: 18px 0 32px; padding: 14px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-md); font-size: var(--fs-sm); line-height: 1.8; }
+.reads h3 { font-size: 12px; letter-spacing: .08em; color: var(--text-soft); margin: 0 0 6px; border: 0; padding: 0; }
+.reads ul { margin: 0; }
+.reads li:last-child { margin-bottom: 0; }
 
 /* CTA box（自分のサービス・ツールへの入口。広告ではない） */
 .cta-box { margin: 32px 0; padding: 22px 24px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r-lg); }
