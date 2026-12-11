@@ -232,8 +232,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .story-banner { display: grid; gap: 4px; padding: 14px 16px 12px; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: var(--r-md); background: var(--accent-soft); color: var(--text); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
 .story-banner:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .story-banner .sb-eyebrow { font-size: 11px; letter-spacing: .1em; color: var(--text-soft); }
-.story-banner .sb-big { font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--accent); }
-.story-banner .sb-big small { font-size: 15px; margin-left: 2px; }
 .story-banner .sb-title { font-size: 15px; font-weight: 700; line-height: 1.5; }
 .story-banner .sb-sub { font-size: 12px; color: var(--text-soft); line-height: 1.6; }
 .story-banner .sb-cta { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent); }
