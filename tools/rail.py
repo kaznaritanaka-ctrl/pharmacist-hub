@@ -69,6 +69,7 @@ PAGES = {
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
     "contact.html": DEFAULT,
+    "realestate-map.html": DEFAULT,  # 不動産投資向けの案件が決まったら、ここだけ差し替える
     "land.html": DEFAULT,  # 不動産投資向けの案件が決まったら、ここだけ差し替える
 }
 

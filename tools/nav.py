@@ -22,6 +22,7 @@ MENU = [
     ]},
     {"key": "business", "label": "自分の事業", "href": "/strategy.html#business", "subs": []},
     {"key": "realestate", "label": "不動産投資", "href": "/strategy.html#realestate", "subs": [
+        {"label": "手法の3軸分類", "href": "/realestate-map.html", "file": "realestate-map.html"},
         {"label": "土地の未来図", "href": "/land.html", "file": "land.html"},
     ]},
     # 株式投資の入口は「資産形成と人生設計の階段」（stocks.html）。記事は5つの段階の順に並べ、
@@ -46,6 +47,7 @@ PAGES = {
     "strategy.html": {"cat": "strategy", "name": "全体戦略", "self_is_cat": True},
     "future.html": {"cat": "work", "name": "薬剤師の将来とAI"},
     "career.html": {"cat": "work", "name": "保険診療の外で働く"},
+    "realestate-map.html": {"cat": "realestate", "name": "不動産投資の手法の3軸分類", "short": "手法の3軸分類"},
     "land.html": {"cat": "realestate", "name": "土地の未来図"},
     "stocks.html": {"cat": "stocks", "name": "株式投資", "self_is_cat": True},
     "simulator.html": {"cat": "sim", "name": "資産寿命シミュレータ"},
