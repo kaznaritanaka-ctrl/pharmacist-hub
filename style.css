@@ -270,7 +270,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
   .aside-col-inner.compact .pick-card { gap: 6px; padding: 8px 10px; }
   .aside-col-inner.compact .pick-tag { gap: 6px; min-width: 0; }
   .aside-col-inner.compact .pick-tag .pick-name { font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--text-soft); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .aside-col-inner.compact .pick-media img:not([width="1"]) { max-height: calc((100vh - 190px) / 3); width: auto; margin: 0 auto; }
+  .aside-col-inner.compact .pick-media img:not([width="1"]) { max-height: calc((100vh - 215px) / 3); width: auto; margin: 0 auto; }
   .aside-col-inner.compact > .pick-note { font-size: 11px; }
 }
 
