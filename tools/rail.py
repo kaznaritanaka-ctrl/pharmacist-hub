@@ -17,6 +17,8 @@ ADS = {
         "code_small": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+67Z9T" rel="nofollow"><img border="0" width="350" height="160" alt="" src="https://www25.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001045000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+67Z9T" alt="">',
         # 画面下の帯用（320×50）
         "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+67C4H" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www24.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001042000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+67C4H" alt="">',
+        # 画面下の帯用（234×60、横に2つ並べる）
+        "strip234": '<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIH+9FYJYY+276A+61Z81" rel="nofollow"><img border="0" width="234" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261130409571&amp;wid=002&amp;eno=01&amp;mid=s00000010261001017000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGXIH+9FYJYY+276A+61Z81" alt="">',
     },
     "faget": {
         "title": "薬剤師の転職サイト「ファゲット」",
@@ -25,6 +27,8 @@ ADS = {
         "code": '<a href="https://px.a8.net/svt/ejp?a8mat=4BILSX+4ZSY8Q+2YJA+HYV1D" rel="nofollow"><img border="0" width="350" height="240" alt="" src="https://www22.a8.net/svt/bgt?aid=261208545302&amp;wid=002&amp;eno=01&amp;mid=s00000013807003018000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BILSX+4ZSY8Q+2YJA+HYV1D" alt="">',
         # 画面下の帯用（320×50）
         "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BILSX+4ZSY8Q+2YJA+HX5B5" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www25.a8.net/svt/bgt?aid=261208545302&amp;wid=002&amp;eno=01&amp;mid=s00000013807003010000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BILSX+4ZSY8Q+2YJA+HX5B5" alt="">',
+        # 画面下の帯用（234×60、横に2つ並べる）
+        "strip234": '<a href="https://px.a8.net/svt/ejp?a8mat=4BILSX+4ZSY8Q+2YJA+HYFLT" rel="nofollow"><img border="0" width="234" height="60" alt="" src="https://www28.a8.net/svt/bgt?aid=261208545302&amp;wid=002&amp;eno=01&amp;mid=s00000013807003016000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BILSX+4ZSY8Q+2YJA+HYFLT" alt="">',
     },
     "oshigoto": {
         "title": "薬剤師の転職サービス「お仕事ラボ」",
@@ -33,6 +37,8 @@ ADS = {
         "code": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oog900p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oog900p3vp" alt="お仕事ラボ" border="0" width="300" height="250"></a>',
         # 画面下の帯用（320×50）
         "strip": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oogb00p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oogb00p3vp" alt="お仕事ラボ" border="0" width="320" height="50"></a>',
+        # 画面下の帯用（234×60、横に2つ並べる）
+        "strip234": '<a href="https://h.accesstrade.net/sp/cc?rk=0100oogg00p3vp" rel="nofollow" referrerpolicy="no-referrer-when-downgrade"><img src="https://h.accesstrade.net/sp/rr?rk=0100oogg00p3vp" alt="お仕事ラボ" border="0" width="234" height="60"></a>',
     },
     "matsui": {
         "title": "ネット証券「松井証券」",
@@ -42,6 +48,8 @@ ADS = {
                 '<div class="pick-unit"><a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+67C4H" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001042000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+67C4H" alt=""></div>',
         # 画面下の帯用（320×50）
         "strip": '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+6MJYP" rel="nofollow"><img border="0" width="320" height="50" alt="" src="https://www28.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001113000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+6MJYP" alt="">',
+        # 画面下の帯用（234×60、横に2つ並べる）
+        "strip234": '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINO+9ERORE+3XCC+6DRLT" rel="nofollow"><img border="0" width="234" height="60" alt="" src="https://www28.a8.net/svt/bgt?aid=261204468569&amp;wid=002&amp;eno=01&amp;mid=s00000018318001072000&amp;mc=1"></a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIINO+9ERORE+3XCC+6DRLT" alt="">',
     },
     "townlife": {
         "title": "タウンライフ",
@@ -66,7 +74,10 @@ PAGES = {
 # 画面下の帯（スマホと、右の列が出ない幅のPC）。ここに並べた広告から、表示のたびに1つを選んで出す。
 STRIP = ["pharmastaff", "faget", "oshigoto"]
 # ページごとに帯を変えるとき（ここにないページは STRIP）
-STRIP_PAGES = {}
+STRIP_PAGES = {
+    # 右の列と同じく、全体戦略（メニューの「株式投資」の行き先）だけ松井証券を加えて4つで入れ替える
+    "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],
+}
 
 
 def card(key, compact=False):
@@ -105,13 +116,15 @@ def rail(keys):
 RAIL_RE = re.compile(r'  <div class="aside-col">\n    <div class="aside-col-inner[^"]*">\n[\s\S]*?\n    </div>\n  </div>\n')
 
 def strip(keys):
-    # 候補は <template> に入れておき、site.js が1つ選んで表示する（選ばれなかった方は読み込まれない）。
-    # JavaScript が動かないときは、先頭の広告を <noscript> で出す。
+    # 234×60を横に並べる。候補は <template> に入れておき、site.js が帯に入れて、2つずつ順に入れ替えて見せる
+    # （幅が780px以上なら全部並べる）。JavaScript が動かないときは、先頭の2つを <noscript> で出す。
+    # 閉じるボタンは置かない（常に表示）。
+    unit = lambda k: f'<span class="strip-unit" data-pick="{k}">{ADS[k]["strip234"]}</span>'
     out = ['<aside class="bottom-strip pick-strip" data-spot="anchor" aria-label="広告">',
            '  <span class="pick-tag"><b>PR</b></span>',
-           f'  <div class="pick-media"><noscript>{ADS[keys[0]]["strip"]}</noscript></div>']
-    out += [f'  <template data-pick="{k}">{ADS[k]["strip"]}</template>' for k in keys]
-    out += ['  <button class="strip-close" type="button" aria-label="広告を閉じる">×</button>', '</aside>\n']
+           f'  <div class="pick-media"><noscript>{"".join(unit(k) for k in keys[:2])}</noscript></div>']
+    out += [f'  <template data-pick="{k}">{ADS[k]["strip234"]}</template>' for k in keys]
+    out += ['</aside>\n']
     return "\n".join(out)
 
 

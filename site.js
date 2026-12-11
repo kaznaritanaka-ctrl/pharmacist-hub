@@ -37,27 +37,42 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
-  // 画面下の広告帯: 閉じるとそのタブを閉じるまで出さない
+  // 画面下の広告帯: 候補（template）をすべて帯に入れ、幅に入る数（スマホは2つ）だけ並べる。
+  // 候補のほうが多いときは、6秒ごとに次の組へ入れ替える（3つなら ①② → ③① → ②③）。閉じるボタンは置かない
   var bar = document.querySelector('.bottom-strip');
   if (bar) {
-    // 候補（template）から1つを選んで表示する。選ばれなかった方は読み込まない
     var alts = bar.querySelectorAll('template[data-pick]');
     var media = bar.querySelector('.pick-media');
     if (alts.length && media) {
-      var pick = alts[Math.floor(Math.random() * alts.length)];
       media.innerHTML = '';
-      media.appendChild(pick.content.cloneNode(true));
-      bar.setAttribute('data-pick', pick.getAttribute('data-pick'));
+      var units = Array.prototype.map.call(alts, function (t) {
+        var u = document.createElement('span');
+        u.className = 'strip-unit';
+        u.setAttribute('data-pick', t.getAttribute('data-pick'));
+        u.appendChild(t.content.cloneNode(true));
+        u.hidden = true;
+        media.appendChild(u);
+        return u;
+      });
+      var n = units.length;
+      var wide3 = window.matchMedia('(min-width: 780px)'), wide4 = window.matchMedia('(min-width: 1020px)');
+      var perView = function () { return Math.min(n, wide4.matches ? 4 : (wide3.matches ? 3 : 2)); };
+      var start = Math.floor(Math.random() * n);
+      var show = function () {
+        var k = perView();
+        units.forEach(function (u) { u.hidden = true; });
+        for (var j = 0; j < k; j++) { var u = units[(start + j) % n]; u.hidden = false; u.style.order = j; }
+      };
+      show();
+      var swap = function () {
+        if (document.hidden || perView() >= n) return;
+        if (reduce) { start = (start + perView()) % n; show(); return; }
+        media.classList.add('is-swap');
+        setTimeout(function () { start = (start + perView()) % n; show(); media.classList.remove('is-swap'); }, 350);
+      };
+      if (!reduce) setInterval(swap, 6000);
+      [wide3, wide4].forEach(function (mq) { if (mq.addEventListener) mq.addEventListener('change', show); });
     }
-    var KEY = 'ph-anchor-closed';
-    var closed = false;
-    try { closed = sessionStorage.getItem(KEY) === '1'; } catch (err) {}
-    if (closed) { bar.hidden = true; document.body.classList.remove('has-anchor'); }
-    var btn = bar.querySelector('.strip-close');
-    if (btn) btn.addEventListener('click', function () {
-      bar.hidden = true; document.body.classList.remove('has-anchor');
-      try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
-    });
   }
 
   // スマホ上部の「記事」「ツール」: 1つ開くと他は閉じる。外側のタップや Esc でも閉じる

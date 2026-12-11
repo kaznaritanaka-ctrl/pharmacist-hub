@@ -441,26 +441,31 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .pick-media .pick-unit + .pick-unit { margin-top: 12px; }  /* 1つの枠にバナーを縦に2つ並べるとき */
 .pick-empty { display: grid; place-items: center; width: 300px; max-width: 100%; height: 250px; margin: 0 auto; border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--text-faint); font-size: 13px; line-height: 1.6; }
 
-/* 画面下の細い広告帯（スマホと、右の列が出ない幅の PC） */
+/* 画面下の細い広告帯（スマホと、右の列が出ない幅の PC）
+   234×60のバナーを横に並べる。幅が足りないスマホでは2つを縮めて並べる（393px幅で約72%、高さ43px）。
+   帯の高さは並べたバナーの高さに合わせ、50〜66pxの間に収める。閉じるボタンは置かず、常に表示する */
 .bottom-strip { display: none; }
 @media (max-width: 1263px) {
-  body.has-anchor { --anchor-h: 50px; padding-bottom: calc(var(--anchor-h) + env(safe-area-inset-bottom)); }
+  body.has-anchor { --anchor-h: clamp(50px, calc((100vw - 58px) / 2 * 60 / 234 + 6px), 66px); padding-bottom: calc(var(--anchor-h) + env(safe-area-inset-bottom)); }
   body.has-anchor .sidebar { height: calc(100vh - var(--anchor-h)); }
   .bottom-strip {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    height: calc(var(--anchor-h) + env(safe-area-inset-bottom)); padding: 0 40px env(safe-area-inset-bottom);
+    display: flex; align-items: center; justify-content: center;
+    height: calc(var(--anchor-h) + env(safe-area-inset-bottom)); padding: 0 10px env(safe-area-inset-bottom) 42px;
     background: var(--topbar-bg); border-top: 1px solid var(--line);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
-  .bottom-strip .pick-tag { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); }
+  .bottom-strip .pick-tag { position: absolute; left: 8px; top: 50%; transform: translateY(calc(-50% - env(safe-area-inset-bottom) / 2)); }
   .bottom-strip .pick-tag b { padding: 1px 5px; font-size: 10px; }
-  .bottom-strip .pick-media img { max-height: calc(var(--anchor-h) - 6px); width: auto; }
-  .bottom-strip .strip-close { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: var(--text-faint); font-size: 18px; line-height: 1; cursor: pointer; display: none; }
-  .bottom-strip .strip-close:hover { background: var(--hover); }
-  .js .bottom-strip .strip-close { display: grid; place-items: center; }
+  .bottom-strip .pick-media { display: flex; justify-content: center; gap: 6px; width: 100%; transition: opacity .35s; }
+  .bottom-strip .pick-media.is-swap { opacity: 0; }
+  .bottom-strip noscript { display: contents; }
+  .bottom-strip .strip-unit { position: relative; display: block; flex: 0 1 234px; min-width: 0; }
+  .bottom-strip .strip-unit[hidden] { display: none; }
+  .bottom-strip .strip-unit a img { display: block; width: 100%; height: auto; max-height: none; }
   .bottom-strip[hidden] { display: none; }
 }
+@media (max-width: 1263px) and (prefers-reduced-motion: reduce) { .bottom-strip .pick-media { transition: none; } }
 
 /* ---------- 記事 ---------- */
 .article-layout { display: block; padding: 24px 0 var(--sec-y); }
