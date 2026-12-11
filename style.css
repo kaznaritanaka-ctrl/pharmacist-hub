@@ -196,6 +196,27 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 .cats .subs a { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: var(--text-soft); }
 .cats .subs a[aria-current="page"] { color: var(--text); font-weight: 700; }
 .cats .subs a::before { content: ""; width: 10px; height: 1px; background: var(--line-strong); flex: none; }
+/* 左メニュー（PC）の階層表示（tools/nav.py が書き出す）
+   - 読者がいる分類だけ記事の一覧を開き（<details open>）、ほかは右の「>」で開ける。JavaScript なしで動く。
+   - 記事の一覧は縦の線でつなぎ、今のページは線を濃くして背景をグレーにする。 */
+.side-nav .has-subs { position: relative; }
+.side-nav .has-subs > .cat { padding-right: 52px; }
+.sub-toggle {
+  position: absolute; top: 4px; right: 4px; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: 50%;
+  color: var(--text-faint); cursor: pointer; list-style: none; transition: background .15s, color .15s;
+}
+.sub-toggle::-webkit-details-marker { display: none; }
+.sub-toggle::marker { content: ""; }
+.sub-toggle:hover { background: var(--hover); color: var(--text); }
+.sub-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.sub-group[open] > .sub-toggle svg { transform: rotate(90deg); }
+.side-nav .subs { margin: 0 0 8px 30px; padding: 0; border-left: 1px solid var(--line-strong); }
+.side-nav .subs a { margin-left: -1px; padding: 0 14px 0 16px; border-left: 2px solid transparent; border-radius: 0 999px 999px 0; }
+.side-nav .subs a::before { content: none; }
+.side-nav .subs a[aria-current="page"] { border-left-color: var(--text); background: var(--hover); }
+.side-nav .cat[aria-current="page"] { background: var(--hover); }
+.topnav-panel .subs a[aria-current="page"] { background: var(--hover); }
 .tag { font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-faint); line-height: 1.6; }
 
 /* 運営者・note・問い合わせのアイコン */
@@ -328,11 +349,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; letter-spacing: 
 
 /* ---------- 下層ページの冒頭 ---------- */
 .page-hero { padding: 24px 0 24px; border-bottom: 1px solid var(--line); }
-.breadcrumb ol { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px; color: var(--text-faint); }
-.breadcrumb li { margin: 0; display: flex; gap: 6px; align-items: center; }
-.breadcrumb li + li::before { content: "/"; opacity: .6; }
+/* パンくず: スマホ・タブレットだけ、記事タイトルの上に1行で出す（PCは左メニューが現在地を示す）。長いときは最後を「…」で切る */
+.breadcrumb ol { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; line-height: 1.6; color: var(--text-faint); }
+.breadcrumb li { margin: 0; flex: none; }
+.breadcrumb li + li::before { content: "›"; margin-right: 6px; opacity: .7; }
+.breadcrumb li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-soft); }
 .breadcrumb a { color: var(--text-faint); text-decoration: none; display: inline-flex; min-height: 28px; align-items: center; }
 .breadcrumb a:hover { color: var(--text); }
+@media (min-width: 1024px) { .breadcrumb { display: none; } }
 .page-hero .eyebrow { color: var(--accent); margin: 0 0 8px; }
 .page-hero h1 { font-size: var(--fs-xl); line-height: 1.45; }
 .page-hero .lead { color: var(--text-soft); margin: 14px 0 0; }

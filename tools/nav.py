@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""左メニュー（PC）・スマホの「記事」パネル・パンくず（画面とJSON-LD）を、下の MENU と PAGES から全ページに書き込む。
+使い方: python3 -I tools/nav.py   （リポジトリの一番上で実行）
+
+- 左メニュー（PC）は階層表示。読者がいる分類だけ記事の一覧を開き、今のページを目立たせる。
+  ほかの分類も右の「>」で開ける（<details> なので JavaScript なしで動く）。
+- スマホの「記事」パネルは、6分類と記事をすべて開いたまま出す（今のページは目立たせる）。
+- パンくずは、スマホだけ本文の上に1行で出す（PCでは左メニューが現在地を示すので出さない）。
+- JSON-LD の BreadcrumbList は、トップ以外の全ページに入れる（トップは起点なので不要）。
+記事を足すときは MENU の subs と PAGES に1行ずつ足して実行する。file のページがまだ無いときは、メニューに出さない。"""
+import html, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://pharma.ai-investment-research.net"
+
+# 6分類（上から）。href は分類の行き先、subs はその中の記事。
+MENU = [
+    {"key": "strategy", "label": "全体戦略", "href": "/strategy.html", "subs": []},
+    {"key": "work", "label": "仕事選び", "href": "/strategy.html#work", "subs": [
+        {"label": "薬剤師の将来とAI", "href": "/future.html", "file": "future.html"},
+        {"label": "保険診療の外で働く", "href": "/career.html", "file": "career.html"},
+    ]},
+    {"key": "business", "label": "自分の事業", "href": "/strategy.html#business", "subs": []},
+    {"key": "realestate", "label": "不動産投資", "href": "/strategy.html#realestate", "subs": [
+        {"label": "土地の未来図", "href": "/land.html", "file": "land.html"},
+    ]},
+    {"key": "stocks", "label": "株式投資", "href": "/strategy.html#stocks", "subs": [
+        {"label": "投資の記録（note）", "href": "https://note.com/tanaka936", "external": True},
+    ]},
+    {"key": "sim", "label": "シミュレータ", "href": "/simulator.html", "subs": [
+        {"label": "資産寿命シミュレータ", "href": "/simulator.html", "file": "simulator.html"},
+    ]},
+]
+
+# ページごとの現在地。cat は MENU の key（分類に属さないページは None）。
+# name は JSON-LD の最後の名前、short は画面のパンくずの最後の名前（長いときだけ短くする）。
+PAGES = {
+    "index.html": {"cat": None, "name": None},
+    "strategy.html": {"cat": "strategy", "name": "全体戦略", "self_is_cat": True},
+    "future.html": {"cat": "work", "name": "薬剤師の将来とAI"},
+    "career.html": {"cat": "work", "name": "保険診療の外で働く"},
+    "land.html": {"cat": "realestate", "name": "土地の未来図"},
+    "simulator.html": {"cat": "sim", "name": "資産寿命シミュレータ"},
+    "about.html": {"cat": None, "name": "運営者について"},
+    "contact.html": {"cat": None, "name": "お問い合わせ"},
+    "privacy.html": {"cat": None, "name": "プライバシーポリシー・広告表記", "short": "プライバシーポリシー"},
+}
+
+CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>'
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def visible_subs(cat):
+    return [s for s in cat["subs"] if not s.get("file") or (ROOT / s["file"]).exists()]
+
+
+def sub_link(sub, page):
+    href = sub["href"]
+    if sub.get("external"):
+        return f'<a href="{esc(href)}" rel="noopener">{esc(sub["label"])}<span class="tag">↗</span></a>'
+    cur = ' aria-current="page"' if sub.get("file") == page else ""
+    return f'<a href="{esc(href)}"{cur}>{esc(sub["label"])}</a>'
+
+
+def cat_link(cat, page, info):
+    cur = ' aria-current="page"' if info.get("self_is_cat") and info.get("cat") == cat["key"] else ""
+    return f'<a class="cat" href="{esc(cat["href"])}"{cur}>{esc(cat["label"])}</a>'
+
+
+def build_cats(page, tree):
+    """tree=True: 左メニュー（分類ごとに開閉）。False: スマホのパネル（全部開いたまま）。"""
+    info = PAGES.get(page, {"cat": None})
+    out = []
+    for cat in MENU:
+        subs = visible_subs(cat)
+        here = info.get("cat") == cat["key"]
+        cls = []
+        if here:
+            cls.append("is-here")
+        if subs and tree:
+            cls.append("has-subs")
+        attr = f' class="{" ".join(cls)}"' if cls else ""
+        items = "".join(f"<li>{sub_link(s, page)}</li>" for s in subs)
+        if not subs:
+            out.append(f"<li{attr}>{cat_link(cat, page, info)}</li>")
+        elif tree:
+            opened = " open" if here else ""
+            out.append(
+                f'<li{attr}>{cat_link(cat, page, info)}'
+                f'<details class="sub-group"{opened}><summary class="sub-toggle" title="{esc(cat["label"])}の記事">'
+                f'<span class="visually-hidden">{esc(cat["label"])}の記事</span>{CHEVRON}</summary>'
+                f'<ul class="subs">{items}</ul></details></li>'
+            )
+        else:
+            out.append(f'<li{attr}>{cat_link(cat, page, info)}<ul class="subs">{items}</ul></li>')
+    return '<ul class="cats">' + "".join(out) + "</ul>"
+
+
+def trail(page):
+    """パンくずの並び [(名前, 画面用の短い名前, href)]。トップは含めない。"""
+    info = PAGES[page]
+    items = []
+    if info.get("cat") and not info.get("self_is_cat"):
+        cat = next(c for c in MENU if c["key"] == info["cat"])
+        items.append((cat["label"], cat["label"], cat["href"]))
+    items.append((info["name"], info.get("short", info["name"]), "/" + page))
+    return items
+
+
+def build_crumb_nav(page):
+    parts = ['<li><a href="/">トップ</a></li>']
+    t = trail(page)
+    for i, (name, short, href) in enumerate(t):
+        if i == len(t) - 1:
+            parts.append(f'<li aria-current="page">{esc(short)}</li>')
+        elif href.split("#")[0] == "/" + page:
+            parts.append(f"<li>{esc(short)}</li>")
+        else:
+            parts.append(f'<li><a href="{esc(href)}">{esc(short)}</a></li>')
+    return '<nav class="breadcrumb" aria-label="パンくずリスト"><ol>' + "".join(parts) + "</ol></nav>"
+
+
+def build_crumb_ld(page):
+    elems = [{"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE + "/"}]
+    for name, _short, href in trail(page):
+        elems.append({"@type": "ListItem", "position": len(elems) + 1, "name": name, "item": BASE + href})
+    return {"@type": "BreadcrumbList", "@id": f"{BASE}/{page}#breadcrumb", "itemListElement": elems}
+
+
+def apply(page):
+    path = ROOT / page
+    if not path.exists():
+        return False
+    s = orig = path.read_text(encoding="utf-8")
+
+    # 左メニュー
+    s, n = re.subn(r'(<nav class="side-nav" aria-label="メインメニュー">).*?(</nav>)',
+                   lambda m: m.group(1) + build_cats(page, True) + m.group(2), s, flags=re.S)
+    assert n == 1, (page, "side-nav", n)
+    # スマホの「記事」パネル
+    s, n = re.subn(r'(<p class="panel-label">記事の分類</p>)<ul class="cats">.*?</ul>(</div></details>)',
+                   lambda m: m.group(1) + build_cats(page, False) + m.group(2), s, flags=re.S)
+    assert n == 1, (page, "panel", n)
+
+    if PAGES[page].get("name"):
+        # 画面のパンくず
+        s, n = re.subn(r'<nav class="breadcrumb[^"]*" aria-label="パンくずリスト">.*?</nav>',
+                       lambda m: build_crumb_nav(page), s, flags=re.S)
+        assert n == 1, (page, "breadcrumb", n)
+        # JSON-LD
+        m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, flags=re.S)
+        data = json.loads(m.group(2))
+        graph = data["@graph"]
+        crumb = build_crumb_ld(page)
+        idx = [i for i, g in enumerate(graph) if g.get("@type") == "BreadcrumbList"]
+        if idx:
+            graph[idx[0]] = crumb
+        else:
+            graph.append(crumb)
+        for g in graph:
+            if g.get("@type") == "WebPage":
+                g["breadcrumb"] = {"@id": crumb["@id"]}
+        ld = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        s = s[:m.start(2)] + ld + s[m.end(2):]
+
+    if s != orig:
+        path.write_text(s, encoding="utf-8")
+    return s != orig
+
+
+if __name__ == "__main__":
+    for page in PAGES:
+        if (ROOT / page).exists():
+            print(("更新" if apply(page) else "変更なし"), page)
