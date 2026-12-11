@@ -66,6 +66,7 @@ PAGES = {
     "strategy.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # 転職優先
     "stocks.html": ["pharmastaff", "faget", "oshigoto", "matsui"],  # メニューの「株式投資」の入口。全体戦略と同じ並び
     "future.html": DEFAULT,
+    "career.html": DEFAULT,
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
     "contact.html": DEFAULT,

@@ -12,7 +12,7 @@ import { handleAdmin } from './admin.js';
 /* __B64_ASSETS__ */
 
 const SITE = 'https://pharma.ai-investment-research.net';
-const PAGES = ['index.html', 'strategy.html', 'simulator.html', 'land.html', 'stocks.html', 'future.html', 'about.html', 'privacy.html', 'contact.html'];
+const PAGES = ['index.html', 'strategy.html', 'simulator.html', 'land.html', 'stocks.html', 'future.html', 'career.html', 'about.html', 'privacy.html', 'contact.html'];
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', md: 'text/markdown; charset=utf-8',

@@ -19,6 +19,7 @@ export const EDITABLE = [
   { file: 'simulator.html', label: '資産寿命シミュレータ' },
   { file: 'land.html', label: '土地の未来図' },
   { file: 'future.html', label: '薬剤師の将来とAI' },
+  { file: 'career.html', label: '保険診療の外で働く薬剤師' },
   { file: 'about.html', label: '運営者について' },
   { file: 'privacy.html', label: 'プライバシーポリシー' },
   { file: 'contact.html', label: 'お問い合わせ' },
