@@ -3,7 +3,9 @@
 使い方: python3 -I tools/nav.py   （リポジトリの一番上で実行）
 
 - 左メニュー（PC）は階層表示。読者がいる分類だけ記事の一覧を開き、今のページを目立たせる。
-  ほかの分類も右の「>」で開ける（<details> なので JavaScript なしで動く）。
+  記事のある分類は、分類名の文字を押しても右の「>」を押しても開閉する（<details> なので JavaScript なしで動く）。
+  分類名が開閉に使われるので、分類そのものの行き先（entry）は一覧の先頭に1行置く。
+- 自己紹介記事のバナー（STORY_BANNER）を、全ページの左メニューの下に入れる。
 - スマホの「記事」パネルは、6分類と記事をすべて開いたまま出す（今のページは目立たせる）。
 - パンくずは、スマホだけ本文の上に1行で出す（PCでは左メニューが現在地を示すので出さない）。
 - JSON-LD の BreadcrumbList は、トップ以外の全ページに入れる（トップは起点なので不要）。
@@ -16,17 +18,18 @@ BASE = "https://pharma.ai-investment-research.net"
 # 6分類（上から）。href は分類の行き先、subs はその中の記事。
 MENU = [
     {"key": "strategy", "label": "全体戦略", "href": "/strategy.html", "subs": []},
-    {"key": "work", "label": "仕事選び", "href": "/strategy.html#work", "subs": [
+    {"key": "work", "label": "仕事選び", "href": "/strategy.html#work", "entry": "仕事選びの考え方", "subs": [
         {"label": "薬剤師の将来とAI", "href": "/future.html", "file": "future.html"},
         {"label": "保険診療の外で働く", "href": "/career.html", "file": "career.html"},
     ]},
     {"key": "business", "label": "自分の事業", "href": "/strategy.html#business", "subs": []},
-    {"key": "realestate", "label": "不動産投資", "href": "/strategy.html#realestate", "subs": [
+    {"key": "realestate", "label": "不動産投資", "href": "/strategy.html#realestate", "entry": "不動産投資の考え方", "subs": [
+        {"label": "不動産三軸分類", "href": "/realestate-axes.html", "file": "realestate-axes.html"},
         {"label": "土地の未来図", "href": "/land.html", "file": "land.html"},
     ]},
     # 株式投資の入口は「資産形成と人生設計の階段」（stocks.html）。記事は5つの段階の順に並べ、
     # 段階ごとの記事（note）は stocks.html の各段階の中に置く。
-    {"key": "stocks", "label": "株式投資", "href": "/stocks.html", "subs": [
+    {"key": "stocks", "label": "株式投資", "href": "/stocks.html", "entry": "資産形成の階段", "subs": [
         {"label": "1. 口座を作る前", "href": "/stocks.html#stage1"},
         {"label": "2. 最初の一歩", "href": "/stocks.html#stage2"},
         {"label": "3. 慣れてきた頃", "href": "/stocks.html#stage3"},
@@ -46,6 +49,7 @@ PAGES = {
     "strategy.html": {"cat": "strategy", "name": "全体戦略", "self_is_cat": True},
     "future.html": {"cat": "work", "name": "薬剤師の将来とAI"},
     "career.html": {"cat": "work", "name": "保険診療の外で働く"},
+    "realestate-axes.html": {"cat": "realestate", "name": "不動産三軸分類"},
     "land.html": {"cat": "realestate", "name": "土地の未来図"},
     "stocks.html": {"cat": "stocks", "name": "株式投資", "self_is_cat": True},
     "simulator.html": {"cat": "sim", "name": "資産寿命シミュレータ"},
@@ -53,6 +57,11 @@ PAGES = {
     "contact.html": {"cat": None, "name": "お問い合わせ"},
     "privacy.html": {"cat": None, "name": "プライバシーポリシー・広告表記", "short": "プライバシーポリシー"},
 }
+
+# 自己紹介記事（note）のバナー。PCは全ページの左メニューの下。スマホはトップページの本文（数字の下）にだけ手で置いている。
+STORY_BANNER = ('<a class="story-banner story-banner-side" href="https://note.com/tanaka936/n/n1327eb3d255c" rel="noopener">'
+                '<span class="sb-eyebrow">筆者の歩み · note</span><span class="sb-title">普通の薬剤師が資産1億円に届くまで</span>'
+                '<span class="sb-sub">ガンホー、NVIDIA、インデックス投資、そして運の話</span><span class="sb-cta">自己紹介記事を読む ↗</span></a>')
 
 CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>'
 
@@ -96,11 +105,14 @@ def build_cats(page, tree):
             out.append(f"<li{attr}>{cat_link(cat, page, info)}</li>")
         elif tree:
             opened = " open" if here else ""
+            entry = ""
+            if cat.get("entry") and not any(s["href"] == cat["href"] for s in subs):
+                cur = ' aria-current="page"' if info.get("self_is_cat") and here else ""
+                entry = f'<li><a href="{esc(cat["href"])}"{cur}>{esc(cat["entry"])}</a></li>'
             out.append(
-                f'<li{attr}>{cat_link(cat, page, info)}'
-                f'<details class="sub-group"{opened}><summary class="sub-toggle" title="{esc(cat["label"])}の記事">'
-                f'<span class="visually-hidden">{esc(cat["label"])}の記事</span>{CHEVRON}</summary>'
-                f'<ul class="subs">{items}</ul></details></li>'
+                f'<li{attr}><details class="sub-group"{opened}>'
+                f'<summary class="cat">{esc(cat["label"])}<span class="chev">{CHEVRON}</span></summary>'
+                f'<ul class="subs">{entry}{items}</ul></details></li>'
             )
         else:
             out.append(f'<li{attr}>{cat_link(cat, page, info)}<ul class="subs">{items}</ul></li>')
@@ -148,6 +160,11 @@ def apply(page):
     s, n = re.subn(r'(<nav class="side-nav" aria-label="メインメニュー">).*?(</nav>)',
                    lambda m: m.group(1) + build_cats(page, True) + m.group(2), s, flags=re.S)
     assert n == 1, (page, "side-nav", n)
+    # 自己紹介記事のバナー（左メニューのすぐ下）
+    s = re.sub(r'\n?\s*<a class="story-banner story-banner-side"[^>]*>.*?</a>', "", s, flags=re.S)
+    s, n = re.subn(r'(<nav class="side-nav" aria-label="メインメニュー">.*?</nav>)',
+                   lambda m: m.group(1) + "\n    " + STORY_BANNER, s, count=1, flags=re.S)
+    assert n == 1, (page, "banner", n)
     # スマホの「記事」パネル
     s, n = re.subn(r'(<p class="panel-label">記事の分類</p>)<ul class="cats">.*?</ul>(</div></details>)',
                    lambda m: m.group(1) + build_cats(page, False) + m.group(2), s, flags=re.S)

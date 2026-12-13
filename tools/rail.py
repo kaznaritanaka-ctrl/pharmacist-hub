@@ -70,6 +70,7 @@ PAGES = {
     "about.html": DEFAULT,
     "privacy.html": DEFAULT,
     "contact.html": DEFAULT,
+    "realestate-axes.html": DEFAULT,  # 不動産投資の三軸分類。土地の未来図と同じく、不動産向けの案件が決まったら差し替える
     "land.html": DEFAULT,  # 不動産投資向けの案件が決まったら、ここだけ差し替える
 }
 

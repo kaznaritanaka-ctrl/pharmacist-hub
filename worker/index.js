@@ -12,7 +12,7 @@ import { handleAdmin } from './admin.js';
 /* __B64_ASSETS__ */
 
 const SITE = 'https://pharma.ai-investment-research.net';
-const PAGES = ['index.html', 'strategy.html', 'simulator.html', 'land.html', 'stocks.html', 'future.html', 'career.html', 'about.html', 'privacy.html', 'contact.html'];
+const PAGES = ['index.html', 'strategy.html', 'simulator.html', 'land.html', 'realestate-axes.html', 'stocks.html', 'future.html', 'career.html', 'about.html', 'privacy.html', 'contact.html'];
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', md: 'text/markdown; charset=utf-8',
@@ -63,6 +63,14 @@ export function htmlToMarkdown(html, path) {
   // 提携済みの広告は PR と明示して残す
   s = s.replace(/<aside class="pick[^"]*"[^>]*>/g, '\n\n> **PR（広告）** ').replace(/<\/aside>/g, '\n\n');
   s = s.replace(/<img[^>]*\balt="([^"]*)"[^>]*>/g, '$1');
+  // 表は Markdown の表にする（1行目を見出しとして扱う）
+  s = s.replace(/<table[^>]*>([\s\S]*?)<\/table>/g, (m, inner) => {
+    const rows = [...inner.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
+      .map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => c[1].replace(/<[^>]+>/g, '').replace(/\|/g, '\\|').trim()));
+    if (!rows.length) return '';
+    const line = (r) => '| ' + r.join(' | ') + ' |';
+    return '\n\n' + [line(rows[0]), '|' + rows[0].map(() => ' --- ').join('|') + '|', ...rows.slice(1).map(line)].join('\n') + '\n\n';
+  });
   s = s.replace(/<iframe[^>]*src="([^"]*)"[^>]*title="([^"]*)"[^>]*><\/iframe>/g, '\n\n[ツール: $2]($1)\n\n');
   s = s.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (m, a, text) => {
     const href = attr(' ' + a, 'href'); const t = text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
