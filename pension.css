@@ -19,3 +19,4 @@
 #results tr>:first-child{text-align:left}
 #results .best,#totals .best{background:var(--accent-soft);font-weight:700}
 @media(max-width:620px){#totals{grid-template-columns:1fr 1fr}#results{font-size:11px}#key{gap:7px;font-size:12px}#pen h2{font-size:15px}}
+#pen button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}

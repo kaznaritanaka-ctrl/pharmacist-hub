@@ -75,8 +75,9 @@
 <p id="hint" role="status"></p>
 <h2>年金を全額運用した場合の残高 <small>万円</small></h2>
 <div id="key"></div>
+<small>破線は60歳に男女別の平均余命を足した年齢です。</small>
 <canvas id="graph" aria-label="受給開始年齢別の運用残高。数値は下の比較表に掲載"></canvas>
-<div class="controls"><label for="age">比較年齢 <output id="years" for="age"></output></label><button id="avg">男性の平均余命で比較</button></div>
+<div class="controls"><label for="age">比較年齢 <output id="years" for="age"></output></label><div class="life"><button id="avg">男性 83.86歳</button> <button id="female">女性 89.07歳</button></div></div>
 <input type="range" id="age" min="60" max="100" value="83.86" step=".01">
 <div id="totals"></div>
 <p id="winner"></p>
@@ -88,8 +89,8 @@
 <h2>計算の前提</h2>
 <p>60歳で退職し、老齢基礎年金と老齢厚生年金を同時に請求するケースです。65歳の年金額を基準に、60歳は76％、70歳は142％、75歳は184％とします。年額を変えると残高は比例して変わりますが、順位は変わりません。</p>
 <p>年金は物価と同率で改定されると仮定し、年額の12分の1を毎月末に投資します。実質年利を複利換算した月利で計算し、月の途中は前後の残高を直線で補間します。金額は現在の購買力で表示します。税金、社会保険料、手数料、相場の変動、生活費や既存資産は含みません。</p>
-<p>縦の破線は2025年の男性の60歳時点の平均余命23.86年を足した83.86歳です。生存確率で加重した期待値ではありません。残高だけでは、終身で受け取れる年金の保障価値や個人の最適な受給時期は判断できません。繰上げ請求は取り消せず、減額は一生続きます。</p>
-<p>出典　日本年金機構の<a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/kuriage-kurisage/20140421-01.html">繰上げ受給</a>・<a href="https://www.nenkin.go.jp/service/pamphlet/kyufu.files/LK03.pdf">繰下げ受給</a>、厚生労働省の<a href="https://www.mhlw.go.jp/content/12602000/001749652.pdf#page=10">令和7年簡易生命表</a></p>
+<p>縦の破線は、60歳に2025年の平均余命（男性23.86年、女性29.07年）を足した男性83.86歳、女性89.07歳の目安です。生存確率で加重した期待値ではありません。残高だけでは、終身で受け取れる年金の保障価値や個人の最適な受給時期は判断できません。繰上げ請求は取り消せず、減額は一生続きます。</p>
+<p>出典　日本年金機構の<a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/kuriage-kurisage/20140421-01.html">繰上げ受給</a>・<a href="https://www.nenkin.go.jp/service/pamphlet/kyufu.files/LK03.pdf">繰下げ受給</a>、厚生労働省の<a href="https://www.mhlw.go.jp/content/12602000/001749652.pdf#page=4">令和7年簡易生命表</a></p>
 <p><a href="/simulator.html">生活費と取り崩しを含めて資産寿命を試算する →</a></p>
 </div></div>
     </main>

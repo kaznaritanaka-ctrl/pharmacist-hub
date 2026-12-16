@@ -4,7 +4,7 @@
   const starts = [60,65,70,75], factors = [.76,1,1.42,1.84];
   const colors = ['a','b','c','d'].map(k=>'var(--'+k+')');
   const fmt = x => Math.round(x).toLocaleString('ja-JP');
-  const avg = 83.86;
+  const avg = 83.86, female = 89.07;
   let series, annual, age, left, width;
   function at(a) {
     const m=(a-60)*12, i=Math.floor(m);
@@ -23,10 +23,10 @@
       return row;
     });
     el('key').innerHTML=starts.map((s,i)=>'<span style="color:'+colors[i]+'">● '+s+'歳開始</span>').join('');
-    const rows=[65,70,75,80,avg,85,90,95,100];
+    const rows=[65,70,75,80,avg,85,female,90,95,100];
     el('results').innerHTML='<thead><tr><th>年齢</th>'+starts.map(s=>'<th>'+s+'歳開始</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>{
       const v=at(a);
-      return '<tr><th scope="row">'+a+'歳</th>'+v.map(x=>'<td class="'+(x>=Math.max(...v)-1e-7?'best':'')+'">'+fmt(x)+'</td>').join('')+'</tr>';
+      return '<tr><th scope="row">'+(a===avg?'男 ':a===female?'女 ':'')+a+'歳</th>'+v.map(x=>'<td class="'+(x>=Math.max(...v)-1e-7?'best':'')+'">'+fmt(x)+'</td>').join('')+'</tr>';
     }).join('')+'</tbody>';
     const changes=[];
     let first=0;
@@ -43,6 +43,7 @@
   function select(){
     age=+el('age').value;
     el('years').textContent=age+'歳';
+    for(const [id,a] of [['avg',avg],['female',female]]) el(id).setAttribute('aria-pressed',String(age===a));
     const v=at(age);
     el('totals').innerHTML=v.map((x,i)=>'<div class="'+(x>=Math.max(...v)-1e-7?'best':'')+'"><b style="color:'+colors[i]+'">'+starts[i]+'歳開始</b><strong>'+fmt(x)+' 万円</strong><small>年金年額 '+Number(annual[i].toFixed(2))+'万円</small></div>').join('');
     draw();
@@ -58,7 +59,7 @@
     const top=Math.ceil(max/step)*step;
     ctx.font='11px sans-serif';
     left=ctx.measureText(fmt(top)).width+10;width=w-left-15;
-    const X=a=>left+width*(a-60)/40,Y=v=>h-29-(h-60)*v/top;
+    const X=a=>left+width*(a-60)/40,Y=v=>h-29-(h-69)*v/top;
     function line(x,y,u,v,c){
       ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
     }
@@ -69,9 +70,13 @@
     }
     ctx.textAlign='center';
     for(let a=60;a<=100;a+=width<240?10:5)ctx.fillText(a+'歳',X(a),h-9);
-    ctx.fillText('平均余命 83.86歳',X(avg),18);
-    ctx.setLineDash([4,4]);line(X(avg),28,X(avg),Y(0),color('text-soft'));ctx.setLineDash([]);
-    if(Math.abs(age-avg)>.1)line(X(age),28,X(age),Y(0),color('text-soft'));
+    ctx.textAlign='right';
+    ctx.fillText('男性 83.86歳',X(avg),16);
+    ctx.fillText('女性 89.07歳',X(female)+11,30);
+    ctx.setLineDash([4,4]);
+    for(const mark of [avg,female]) line(X(mark),34,X(mark),Y(0),color('text-soft'));
+    ctx.setLineDash([]);
+    if(age!==avg && age!==female)line(X(age),34,X(age),Y(0),color('text-soft'));
     series.forEach((row,i)=>{
       // Resolve light-dark() through the legend's computed text color.
       const ink=getComputedStyle(el('key').children[i]).color;
@@ -92,6 +97,7 @@
   el('rate').oninput=el('base').oninput=recalc;
   el('age').oninput=select;
   el('avg').onclick=()=>{el('age').value=avg;select()};
+  el('female').onclick=()=>{el('age').value=female;select()};
   recalc();
   new ResizeObserver(draw).observe(graph);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
