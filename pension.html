@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年金受給シミュレータ | FIRE薬剤師ラボ</title>
+<meta name="description" content="60歳・65歳・70歳・75歳から年金を受け取って運用した場合の残高を、実質年利を変えながら100歳まで比較できます。">
+<link rel="canonical" href="https://pharma.ai-investment-research.net/pension.html">
+<link rel="alternate" type="text/markdown" href="/pension.md" title="このページのMarkdown版（AIエージェント向け）">
+<meta property="og:site_name" content="FIRE薬剤師ラボ">
+<meta property="og:title" content="年金受給シミュレータ | FIRE薬剤師ラボ">
+<meta property="og:description" content="60歳・65歳・70歳・75歳から年金を受け取って運用した場合の残高を、実質年利を変えながら100歳まで比較できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pharma.ai-investment-research.net/pension.html">
+<meta property="og:image" content="https://pharma.ai-investment-research.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pharma.ai-investment-research.net/ogp.png">
+<meta name="twitter:site" content="@aipharmainvest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pharma.ai-investment-research.net/#website","url":"https://pharma.ai-investment-research.net/","name":"FIRE薬剤師ラボ","alternateName":"FIRE Pharmacist Lab","description":"薬剤師の資産形成・起業・FIREを支援する情報サイト。組み立ての地図と、年金受給シミュレータなどの道具をまとめています。","inLanguage":"ja","publisher":{"@id":"https://pharma.ai-investment-research.net/#operator"}},{"@type":"Person","@id":"https://pharma.ai-investment-research.net/#operator","name":"田中","jobTitle":"薬剤師","description":"会社員薬剤師として働きながら資産形成を進め、2025年に金融資産1億円に到達し、2026年にFIRE。投資歴15年。","url":"https://pharma.ai-investment-research.net/about.html","sameAs":["https://note.com/tanaka936","https://x.com/aipharmainvest"],"knowsAbout":["薬剤師","資産形成","株式投資","インデックス投資","不動産投資","FIRE","スモールビジネス","AI活用"]},{"@type":"WebPage","@id":"https://pharma.ai-investment-research.net/pension.html#webpage","url":"https://pharma.ai-investment-research.net/pension.html","name":"年金受給シミュレータ | FIRE薬剤師ラボ","description":"60歳・65歳・70歳・75歳から年金を受け取って運用した場合の残高を、実質年利を変えながら100歳まで比較できます。","isPartOf":{"@id":"https://pharma.ai-investment-research.net/#website"},"breadcrumb":{"@id":"https://pharma.ai-investment-research.net/pension.html#breadcrumb"},"inLanguage":"ja","dateModified":"2026-12-16"},{"@type":"WebApplication","@id":"https://pharma.ai-investment-research.net/pension.html#app","name":"年金受給シミュレータ","url":"https://pharma.ai-investment-research.net/pension.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"60歳・65歳・70歳・75歳から年金を受け取って運用した場合の残高を、実質年利を変えながら100歳まで比較できます。","author":{"@id":"https://pharma.ai-investment-research.net/#operator"},"codeRepository":"https://github.com/kaznaritanaka-ctrl/pharmacist-hub","inLanguage":"ja"},{"@type":"BreadcrumbList","@id":"https://pharma.ai-investment-research.net/pension.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://pharma.ai-investment-research.net/"},{"@type":"ListItem","position":2,"name":"シミュレータ","item":"https://pharma.ai-investment-research.net/simulator.html"},{"@type":"ListItem","position":3,"name":"年金受給シミュレータ","item":"https://pharma.ai-investment-research.net/pension.html"}]}]}</script>
+<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/pension.css">
+<script src="/pension.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <nav class="topnav" aria-label="メニュー">
+    <a class="topnav-item" href="/">サイト情報</a>
+    <details class="topnav-menu"><summary class="topnav-item">記事</summary><div class="topnav-panel"><p class="panel-label">記事の分類</p><ul class="cats"><li><a class="cat" href="/strategy.html">全体戦略</a></li><li><a class="cat" href="/strategy.html#work">仕事選び</a><ul class="subs"><li><a href="/future.html">薬剤師の将来とAI</a></li><li><a href="/career.html">保険診療の外で働く</a></li></ul></li><li><a class="cat" href="/strategy.html#business">自分の事業</a></li><li><a class="cat" href="/strategy.html#realestate">不動産投資</a><ul class="subs"><li><a href="/realestate-axes.html">不動産三軸分類</a></li><li><a href="/land.html">土地の未来図</a></li></ul></li><li><a class="cat" href="/stocks.html">株式投資</a><ul class="subs"><li><a href="/stocks.html#stage1">1. 口座を作る前</a></li><li><a href="/stocks.html#stage2">2. 最初の一歩</a></li><li><a href="/stocks.html#stage3">3. 慣れてきた頃</a></li><li><a href="/stocks.html#stage4">4. 資産全体の設計</a></li><li><a href="/stocks.html#stage5">5. FIRE後の設計</a></li><li><a href="https://note.com/tanaka936" rel="noopener">投資の記録（note）<span class="tag">↗</span></a></li></ul></li><li class="is-here"><a class="cat" href="/simulator.html">シミュレータ</a><ul class="subs"><li><a href="/simulator.html">資産寿命シミュレータ</a></li><li><a href="/pension.html" aria-current="page">年金受給シミュレータ</a></li></ul></li></ul></div></details>
+    <details class="topnav-menu"><summary class="topnav-item">ツール</summary><div class="topnav-panel"><p class="panel-label">ツール（無料）</p><ul class="tool-list"><li><a href="/simulator.html"><b>資産寿命シミュレータ</b><small>形成期と取り崩し期の配分で、資産が何歳まで持つか</small></a></li><li><a href="/pension.html" aria-current="page"><b>年金受給シミュレータ</b><small>受給開始年齢ごとの運用残高を比較</small></a></li><li><a href="/land.html"><b>土地の未来図</b><small>土地の形と用途から、建物の提案を3Dで見る</small></a></li></ul></div></details>
+  </nav>
+  <ul class="icon-links"><li><a href="/about.html" aria-label="運営者について" title="運営者について"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.5-5.4 8-5.4s6.4 1.8 8 5.4"/></svg></a></li><li><a href="https://note.com/tanaka936" rel="noopener" aria-label="note（投資判断ノート）" title="note（投資判断ノート）"><span class="ico-note" aria-hidden="true">note</span></a></li><li><a href="/contact.html" aria-label="お問い合わせ" title="お問い合わせ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a></li></ul>
+</header>
+<div class="shell no-rail wide">
+  <aside class="sidebar" aria-label="サイドメニュー">
+    <a class="brand" href="/" aria-label="FIRE薬剤師ラボ トップへ"><img class="brand-mark" src="/favicon.svg" width="32" height="32" alt=""><span class="brand-name">FIRE薬剤師ラボ</span></a>
+    <nav class="side-nav" aria-label="メインメニュー"><ul class="cats"><li><a class="cat" href="/strategy.html">全体戦略</a></li><li class="has-subs"><details class="sub-group"><summary class="cat">仕事選び<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul class="subs"><li><a href="/strategy.html#work">仕事選びの考え方</a></li><li><a href="/future.html">薬剤師の将来とAI</a></li><li><a href="/career.html">保険診療の外で働く</a></li></ul></details></li><li><a class="cat" href="/strategy.html#business">自分の事業</a></li><li class="has-subs"><details class="sub-group"><summary class="cat">不動産投資<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul class="subs"><li><a href="/strategy.html#realestate">不動産投資の考え方</a></li><li><a href="/realestate-axes.html">不動産三軸分類</a></li><li><a href="/land.html">土地の未来図</a></li></ul></details></li><li class="has-subs"><details class="sub-group"><summary class="cat">株式投資<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul class="subs"><li><a href="/stocks.html">資産形成の階段</a></li><li><a href="/stocks.html#stage1">1. 口座を作る前</a></li><li><a href="/stocks.html#stage2">2. 最初の一歩</a></li><li><a href="/stocks.html#stage3">3. 慣れてきた頃</a></li><li><a href="/stocks.html#stage4">4. 資産全体の設計</a></li><li><a href="/stocks.html#stage5">5. FIRE後の設計</a></li><li><a href="https://note.com/tanaka936" rel="noopener">投資の記録（note）<span class="tag">↗</span></a></li></ul></details></li><li class="is-here has-subs"><details class="sub-group" open><summary class="cat">シミュレータ<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul class="subs"><li><a href="/simulator.html">資産寿命シミュレータ</a></li><li><a href="/pension.html" aria-current="page">年金受給シミュレータ</a></li></ul></details></li></ul></nav>
+    <a class="story-banner story-banner-side" href="https://note.com/tanaka936/n/n1327eb3d255c" rel="noopener"><span class="sb-eyebrow">筆者の歩み · note</span><span class="sb-title">普通の薬剤師が資産1億円に届くまで</span><span class="sb-sub">ガンホー、NVIDIA、インデックス投資、そして運の話</span><span class="sb-cta">自己紹介記事を読む ↗</span></a>
+    <ul class="icon-links"><li><a href="/about.html" aria-label="運営者について" title="運営者について"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.5-5.4 8-5.4s6.4 1.8 8 5.4"/></svg></a></li><li><a href="https://note.com/tanaka936" rel="noopener" aria-label="note（投資判断ノート）" title="note（投資判断ノート）"><span class="ico-note" aria-hidden="true">note</span></a></li><li><a href="/contact.html" aria-label="お問い合わせ" title="お問い合わせ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a></li></ul>
+    <p class="side-foot">© 2026 FIRE薬剤師ラボ · <a href="/privacy.html">プライバシー</a> · <a href="/llms.txt">llms.txt</a></p>
+  </aside>
+
+  <div class="main">
+    <main id="content">
+    <section class="page-hero sim-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/simulator.html">シミュレータ</a></li><li aria-current="page">年金受給シミュレータ</li></ol></nav>
+        <p class="eyebrow mono">Tool · 無料 · 登録不要</p>
+        <h1>年金受給シミュレータ</h1>
+        <p class="lead">60歳・65歳・70歳・75歳から年金を受け取って運用した場合の残高を、実質年利を変えながら100歳まで比較できます。</p>
+        
+      </div>
+    </section>
+<!--PENSION-->
+<div class="container" id="pen">
+<section class="box">
+<div class="controls"><label for="rate">実質年利 <output id="pct" for="rate">2.0%</output></label>
+<label>65歳からの年金年額 <input type="number" id="base" min="1" max="9999" value="200" step="1"> 万円</label></div>
+<input type="range" min="0" max="5" step="0.1" value="2" id="rate">
+<div class="ticks"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div>
+<p id="hint" role="status"></p>
+<h2>年金を全額運用した場合の残高 <small>万円</small></h2>
+<div id="key"></div>
+<canvas id="graph" aria-label="受給開始年齢別の運用残高。数値は下の比較表に掲載"></canvas>
+<div class="controls"><label for="age">比較年齢 <output id="years" for="age"></output></label><button id="avg">男性の平均余命で比較</button></div>
+<input type="range" id="age" min="60" max="100" value="83.86" step=".01">
+<div id="totals"></div>
+<p id="winner"></p>
+<noscript>グラフを操作するにはJavaScriptを有効にしてください。</noscript>
+</section>
+<section class="box"><h2>年齢別の残高 <small>万円・各行の最大値を強調</small></h2>
+<table id="results"></table></section>
+<div class="prose">
+<h2>計算の前提</h2>
+<p>60歳で退職し、老齢基礎年金と老齢厚生年金を同時に請求するケースです。65歳の年金額を基準に、60歳は76％、70歳は142％、75歳は184％とします。年額を変えると残高は比例して変わりますが、順位は変わりません。</p>
+<p>年金は物価と同率で改定されると仮定し、年額の12分の1を毎月末に投資します。実質年利を複利換算した月利で計算し、月の途中は前後の残高を直線で補間します。金額は現在の購買力で表示します。税金、社会保険料、手数料、相場の変動、生活費や既存資産は含みません。</p>
+<p>縦の破線は2025年の男性の60歳時点の平均余命23.86年を足した83.86歳です。生存確率で加重した期待値ではありません。残高だけでは、終身で受け取れる年金の保障価値や個人の最適な受給時期は判断できません。繰上げ請求は取り消せず、減額は一生続きます。</p>
+<p>出典　日本年金機構の<a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/kuriage-kurisage/20140421-01.html">繰上げ受給</a>・<a href="https://www.nenkin.go.jp/service/pamphlet/kyufu.files/LK03.pdf">繰下げ受給</a>、厚生労働省の<a href="https://www.mhlw.go.jp/content/12602000/001749652.pdf#page=10">令和7年簡易生命表</a></p>
+<p><a href="/simulator.html">生活費と取り崩しを含めて資産寿命を試算する →</a></p>
+</div></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <p class="footer-claim">自由を組み立てる。<span class="serif">Freedom is assembled.</span></p>
+          <nav aria-label="コンテンツ">
+            <h2>Contents</h2>
+            <ul>
+              <li><a href="/strategy.html">1億円への戦略</a></li>
+              <li><a href="/stocks.html">資産形成の階段（株式投資）</a></li>
+              <li><a href="/simulator.html">資産寿命シミュレータ</a></li>
+              <li><a href="/pension.html">年金受給シミュレータ</a></li>
+              <li><a href="/realestate-axes.html">不動産投資の三軸分類</a></li>
+              <li><a href="/land.html">土地の未来図</a></li>
+              <li><a href="/future.html">薬剤師の将来とAI</a></li>
+              <li><a href="/career.html">保険診療の外で働く薬剤師</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="運営と方針">
+            <h2>About</h2>
+            <ul>
+              <li><a href="/about.html">運営者について（COI開示）</a></li>
+              <li><a href="/privacy.html">プライバシーポリシー・広告表記</a></li>
+              <li><a href="/contact.html">お問い合わせ</a></li>
+              <li><a href="https://note.com/tanaka936" rel="noopener">note「FIRE薬剤師の投資判断ノート」</a></li>
+              <li><a href="https://x.com/aipharmainvest" rel="noopener">X（@aipharmainvest）</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="footer-word" aria-hidden="true">FIRE Pharmacist Lab</p>
+        <div class="footer-bottom">
+          <span>© 2026 FIRE薬剤師ラボ（pharma.ai-investment-research.net）· 本サイトはPR（広告）を含む場合があります</span>
+          <span>For AI agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

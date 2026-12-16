@@ -39,6 +39,7 @@ MENU = [
     ]},
     {"key": "sim", "label": "シミュレータ", "href": "/simulator.html", "subs": [
         {"label": "資産寿命シミュレータ", "href": "/simulator.html", "file": "simulator.html"},
+        {"label": "年金受給シミュレータ", "href": "/pension.html", "file": "pension.html"},
     ]},
 ]
 
@@ -53,6 +54,7 @@ PAGES = {
     "land.html": {"cat": "realestate", "name": "土地の未来図"},
     "stocks.html": {"cat": "stocks", "name": "株式投資", "self_is_cat": True},
     "simulator.html": {"cat": "sim", "name": "資産寿命シミュレータ"},
+    "pension.html": {"cat": "sim", "name": "年金受給シミュレータ"},
     "about.html": {"cat": None, "name": "運営者について"},
     "contact.html": {"cat": None, "name": "お問い合わせ"},
     "privacy.html": {"cat": None, "name": "プライバシーポリシー・広告表記", "short": "プライバシーポリシー"},
